@@ -6077,8 +6077,6 @@
   "ID Token": "ID 토큰",
   "For servers that require the OpenID Connect ID token": "OpenID Connect ID 토큰이 필요한 서버용",
   "The token endpoint did not return an ID token. Check that the openid scope is requested.": "토큰 엔드포인트가 ID 토큰을 반환하지 않았습니다. openid 범위를 요청하는지 확인하세요.",
-  "Connect as the editor's schema (proxy authentication)": "편집기의 스키마로 연결(프록시 인증)",
-  "Each editor and notebook runs as user[schema] for the schema selected for it. Your DBA must grant CONNECT THROUGH for each schema. Ignored when Connect As is set or the username already contains [schema].": "각 편집기와 노트북은 선택된 스키마에 대해 user[schema]로 실행됩니다. DBA가 각 스키마에 CONNECT THROUGH를 부여해야 합니다. '연결 권한'이 설정되어 있거나 사용자 이름에 이미 [schema]가 포함된 경우 무시됩니다.",
   "Could not connect as {0} through {1} ({2}). Running as {1}.": "{1}을(를) 통해 {0}(으)로 연결할 수 없습니다({2}). {1}(으)로 실행합니다.",
   "Invalid OBJECT_ID for {0} {1}": "{0} {1}의 OBJECT_ID가 잘못되었습니다",
   "ArcGIS sends the API key only over HTTPS. Use an https:// portal URL or turn on Enable SSL/TLS.": "ArcGIS는 API 키를 HTTPS로만 전송합니다. https:// 포털 URL을 사용하거나 'SSL/TLS 활성화'를 켜세요.",
@@ -6907,7 +6905,6 @@
   "Account key is required.": "계정 키가 필요합니다.",
   "SAS token is required.": "SAS 토큰이 필요합니다.",
   "Authentication profile is required.": "인증 프로필이 필요합니다.",
-  "Azure Queue Storage authentication profile must return Azure Storage, OAuth2 or command credentials.": "Azure Queue Storage 인증 프로필은 Azure Storage, OAuth2 또는 명령 자격 증명을 반환해야 합니다.",
   "Azure Storage authentication profile method {0} is not supported.": "Azure Storage 인증 프로필 방법 {0}은(는) 지원되지 않습니다.",
   "Service principal sign-in needs a tenant ID, client ID and client secret.": "서비스 주체 로그인에는 테넌트 ID, 클라이언트 ID 및 클라이언트 암호가 필요합니다.",
   "Azure Queue Storage did not respond within {0} seconds.": "Azure Queue Storage가 {0}초 내에 응답하지 않았습니다.",
@@ -6918,5 +6915,15 @@
   "Azure Queue Storage cannot delete a single message.": "Azure Queue Storage에서는 개별 메시지를 삭제할 수 없습니다.",
   "Queue {0} already exists.": "큐 {0}이(가) 이미 있습니다.",
   "Azure Queue Storage queues have no definition to script.": "Azure Queue Storage 큐에는 스크립팅할 정의가 없습니다.",
-  "Unknown command {0}. Azure Queue Storage supports QUEUES and LIST.": "알 수 없는 명령 {0}입니다. Azure Queue Storage는 QUEUES 및 LIST를 지원합니다."
+  "Unknown command {0}. Azure Queue Storage supports QUEUES and LIST.": "알 수 없는 명령 {0}입니다. Azure Queue Storage는 QUEUES 및 LIST를 지원합니다.",
+  "Sign In As": "로그인 방식",
+  "Database user (GetClusterCredentials)": "데이터베이스 사용자 (GetClusterCredentials)",
+  "Sign in as the Database User below. Provisioned clusters only, Serverless always uses your IAM identity.": "아래 데이터베이스 사용자로 로그인합니다. 프로비저닝된 클러스터 전용이며, Serverless는 항상 IAM 자격 증명을 사용합니다.",
+  "IAM identity (GetClusterCredentialsWithIAM)": "IAM 자격 증명 (GetClusterCredentialsWithIAM)",
+  "Redshift maps your IAM identity to a database user and its groups. Provisioned clusters only, Serverless always uses your IAM identity.": "Redshift가 IAM 자격 증명을 데이터베이스 사용자와 해당 그룹에 매핑합니다. 프로비저닝된 클러스터 전용이며, Serverless는 항상 IAM 자격 증명을 사용합니다.",
+  "Log in as each schema": "각 스키마로 로그인",
+  "Uses proxy authentication to log in as your_user[schema] for whichever schema you work in. Each schema needs GRANT CONNECT THROUGH your_user.": "프록시 인증을 사용하여 작업 중인 스키마에 your_user[schema]로 로그인합니다. 각 스키마에는 GRANT CONNECT THROUGH your_user가 필요합니다.",
+  "Use your current Windows login or an existing Kerberos ticket on macOS and Linux. ClickHouse takes the user from the ticket.": "현재 Windows 로그인 또는 macOS와 Linux의 기존 Kerberos 티켓을 사용합니다. ClickHouse는 티켓에서 사용자를 가져옵니다.",
+  "{0} ({1}) Check that the signed-in identity has a Storage Queue Data role on the storage account: Storage Queue Data Reader to read messages, Storage Queue Data Contributor to change them.": "{0} ({1}) 로그인한 ID에 스토리지 계정의 Storage Queue Data 역할이 있는지 확인하세요. 메시지를 읽으려면 Storage Queue Data Reader, 변경하려면 Storage Queue Data Contributor가 필요합니다.",
+  "Azure Queue Storage needs an Azure Storage, Microsoft Entra ID or command authentication profile.": "Azure Queue Storage에는 Azure Storage, Microsoft Entra ID 또는 명령 인증 프로필이 필요합니다."
 }

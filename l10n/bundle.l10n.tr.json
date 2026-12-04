@@ -6077,8 +6077,6 @@
   "ID Token": "Kimlik Belirteci",
   "For servers that require the OpenID Connect ID token": "OpenID Connect kimlik belirtecini gerektiren sunucular için",
   "The token endpoint did not return an ID token. Check that the openid scope is requested.": "Belirteç uç noktası bir kimlik belirteci döndürmedi. openid kapsamının istendiğini kontrol edin.",
-  "Connect as the editor's schema (proxy authentication)": "Düzenleyicinin şeması olarak bağlan (proxy kimlik doğrulaması)",
-  "Each editor and notebook runs as user[schema] for the schema selected for it. Your DBA must grant CONNECT THROUGH for each schema. Ignored when Connect As is set or the username already contains [schema].": "Her düzenleyici ve not defteri, kendisi için seçilen şema için user[schema] olarak çalışır. DBA'nızın her şema için CONNECT THROUGH yetkisi vermesi gerekir. \"Bağlanma ayrıcalığı\" ayarlandığında veya kullanıcı adı zaten [schema] içerdiğinde yok sayılır.",
   "Could not connect as {0} through {1} ({2}). Running as {1}.": "{1} üzerinden {0} olarak bağlanılamadı ({2}). {1} olarak çalıştırılıyor.",
   "Invalid OBJECT_ID for {0} {1}": "{0} {1} için geçersiz OBJECT_ID",
   "ArcGIS sends the API key only over HTTPS. Use an https:// portal URL or turn on Enable SSL/TLS.": "ArcGIS, API anahtarını yalnızca HTTPS üzerinden gönderir. https:// portal URL'si kullanın veya SSL/TLS'yi Etkinleştir seçeneğini açın.",
@@ -6907,7 +6905,6 @@
   "Account key is required.": "Hesap anahtarı gereklidir.",
   "SAS token is required.": "SAS belirteci gereklidir.",
   "Authentication profile is required.": "Kimlik doğrulama profili gereklidir.",
-  "Azure Queue Storage authentication profile must return Azure Storage, OAuth2 or command credentials.": "Azure Queue Storage kimlik doğrulama profili Azure Storage, OAuth2 veya komut kimlik bilgileri döndürmelidir.",
   "Azure Storage authentication profile method {0} is not supported.": "Azure Storage kimlik doğrulama profili yöntemi {0} desteklenmiyor.",
   "Service principal sign-in needs a tenant ID, client ID and client secret.": "Hizmet sorumlusu ile oturum açma için kiracı kimliği, istemci kimliği ve istemci gizli anahtarı gerekir.",
   "Azure Queue Storage did not respond within {0} seconds.": "Azure Queue Storage {0} saniye içinde yanıt vermedi.",
@@ -6918,5 +6915,15 @@
   "Azure Queue Storage cannot delete a single message.": "Azure Queue Storage tek bir iletiyi silemez.",
   "Queue {0} already exists.": "{0} kuyruğu zaten var.",
   "Azure Queue Storage queues have no definition to script.": "Azure Queue Storage kuyruklarının betik olarak oluşturulacak bir tanımı yoktur.",
-  "Unknown command {0}. Azure Queue Storage supports QUEUES and LIST.": "Bilinmeyen komut {0}. Azure Queue Storage, QUEUES ve LIST komutlarını destekler."
+  "Unknown command {0}. Azure Queue Storage supports QUEUES and LIST.": "Bilinmeyen komut {0}. Azure Queue Storage, QUEUES ve LIST komutlarını destekler.",
+  "Sign In As": "Oturum açma kimliği",
+  "Database user (GetClusterCredentials)": "Veritabanı kullanıcısı (GetClusterCredentials)",
+  "Sign in as the Database User below. Provisioned clusters only, Serverless always uses your IAM identity.": "Aşağıdaki veritabanı kullanıcısı olarak oturum açın. Yalnızca sağlanan kümeler, Serverless her zaman IAM kimliğinizi kullanır.",
+  "IAM identity (GetClusterCredentialsWithIAM)": "IAM kimliği (GetClusterCredentialsWithIAM)",
+  "Redshift maps your IAM identity to a database user and its groups. Provisioned clusters only, Serverless always uses your IAM identity.": "Redshift, IAM kimliğinizi bir veritabanı kullanıcısına ve gruplarına eşler. Yalnızca sağlanan kümeler, Serverless her zaman IAM kimliğinizi kullanır.",
+  "Log in as each schema": "Her şema olarak oturum aç",
+  "Uses proxy authentication to log in as your_user[schema] for whichever schema you work in. Each schema needs GRANT CONNECT THROUGH your_user.": "Çalıştığınız şema için your_user[schema] olarak oturum açmak üzere proxy kimlik doğrulaması kullanır. Her şema için GRANT CONNECT THROUGH your_user gerekir.",
+  "Use your current Windows login or an existing Kerberos ticket on macOS and Linux. ClickHouse takes the user from the ticket.": "Geçerli Windows oturum açma bilgilerinizi veya macOS ve Linux'ta mevcut bir Kerberos biletini kullanır. ClickHouse kullanıcıyı biletten alır.",
+  "{0} ({1}) Check that the signed-in identity has a Storage Queue Data role on the storage account: Storage Queue Data Reader to read messages, Storage Queue Data Contributor to change them.": "{0} ({1}) Oturum açan kimliğin depolama hesabında bir Storage Queue Data rolü olduğunu doğrulayın: iletileri okumak için Storage Queue Data Reader, değiştirmek için Storage Queue Data Contributor.",
+  "Azure Queue Storage needs an Azure Storage, Microsoft Entra ID or command authentication profile.": "Azure Queue Storage için Azure Storage, Microsoft Entra ID veya komut kimlik doğrulama profili gerekir."
 }

@@ -6077,8 +6077,6 @@
   "ID Token": "ID トークン",
   "For servers that require the OpenID Connect ID token": "OpenID Connect の ID トークンを必要とするサーバー向け",
   "The token endpoint did not return an ID token. Check that the openid scope is requested.": "トークン エンドポイントが ID トークンを返しませんでした。openid スコープを要求しているか確認してください。",
-  "Connect as the editor's schema (proxy authentication)": "エディターのスキーマとして接続 (プロキシ認証)",
-  "Each editor and notebook runs as user[schema] for the schema selected for it. Your DBA must grant CONNECT THROUGH for each schema. Ignored when Connect As is set or the username already contains [schema].": "各エディターとノートブックは、選択されたスキーマに対して user[schema] として実行されます。DBA が各スキーマに CONNECT THROUGH を付与する必要があります。「接続権限」が設定されている場合、またはユーザー名に [schema] が含まれている場合は無視されます。",
   "Could not connect as {0} through {1} ({2}). Running as {1}.": "{1} 経由で {0} として接続できませんでした ({2})。{1} として実行します。",
   "Invalid OBJECT_ID for {0} {1}": "{0} {1} の OBJECT_ID が無効です",
   "ArcGIS sends the API key only over HTTPS. Use an https:// portal URL or turn on Enable SSL/TLS.": "ArcGIS は API キーを HTTPS でのみ送信します。https:// のポータル URL を使用するか、「SSL/TLSを有効化」をオンにしてください。",
@@ -6907,7 +6905,6 @@
   "Account key is required.": "アカウント キーが必要です。",
   "SAS token is required.": "SAS トークンが必要です。",
   "Authentication profile is required.": "認証プロファイルが必要です。",
-  "Azure Queue Storage authentication profile must return Azure Storage, OAuth2 or command credentials.": "Azure Queue Storage 認証プロファイルは、Azure Storage、OAuth2、またはコマンドの資格情報を返す必要があります。",
   "Azure Storage authentication profile method {0} is not supported.": "Azure Storage 認証プロファイルの方法 {0} はサポートされていません。",
   "Service principal sign-in needs a tenant ID, client ID and client secret.": "サービス プリンシパルでのサインインには、テナント ID、クライアント ID、クライアント シークレットが必要です。",
   "Azure Queue Storage did not respond within {0} seconds.": "Azure Queue Storage が {0} 秒以内に応答しませんでした。",
@@ -6918,5 +6915,15 @@
   "Azure Queue Storage cannot delete a single message.": "Azure Queue Storage では個別のメッセージを削除できません。",
   "Queue {0} already exists.": "キュー {0} は既に存在します。",
   "Azure Queue Storage queues have no definition to script.": "Azure Queue Storage のキューには、スクリプト化する定義がありません。",
-  "Unknown command {0}. Azure Queue Storage supports QUEUES and LIST.": "不明なコマンド {0} です。Azure Queue Storage では QUEUES と LIST を使用できます。"
+  "Unknown command {0}. Azure Queue Storage supports QUEUES and LIST.": "不明なコマンド {0} です。Azure Queue Storage では QUEUES と LIST を使用できます。",
+  "Sign In As": "サインイン方法",
+  "Database user (GetClusterCredentials)": "データベースユーザー (GetClusterCredentials)",
+  "Sign in as the Database User below. Provisioned clusters only, Serverless always uses your IAM identity.": "下のデータベースユーザーとしてサインインします。プロビジョニングされたクラスターのみ。Serverless は常に IAM ID を使用します。",
+  "IAM identity (GetClusterCredentialsWithIAM)": "IAM ID (GetClusterCredentialsWithIAM)",
+  "Redshift maps your IAM identity to a database user and its groups. Provisioned clusters only, Serverless always uses your IAM identity.": "Redshift が IAM ID をデータベースユーザーとそのグループに対応付けます。プロビジョニングされたクラスターのみ。Serverless は常に IAM ID を使用します。",
+  "Log in as each schema": "各スキーマとしてログイン",
+  "Uses proxy authentication to log in as your_user[schema] for whichever schema you work in. Each schema needs GRANT CONNECT THROUGH your_user.": "プロキシ認証を使用して、作業中のスキーマに your_user[schema] としてログインします。各スキーマに GRANT CONNECT THROUGH your_user が必要です。",
+  "Use your current Windows login or an existing Kerberos ticket on macOS and Linux. ClickHouse takes the user from the ticket.": "現在の Windows ログイン、または macOS と Linux の既存の Kerberos チケットを使用します。ClickHouse はチケットからユーザーを取得します。",
+  "{0} ({1}) Check that the signed-in identity has a Storage Queue Data role on the storage account: Storage Queue Data Reader to read messages, Storage Queue Data Contributor to change them.": "{0} ({1}) サインインしている ID にストレージ アカウントの Storage Queue Data ロールがあることを確認してください。メッセージの読み取りには Storage Queue Data Reader、変更には Storage Queue Data Contributor が必要です。",
+  "Azure Queue Storage needs an Azure Storage, Microsoft Entra ID or command authentication profile.": "Azure Queue Storage には、Azure Storage、Microsoft Entra ID、またはコマンドの認証プロファイルが必要です。"
 }

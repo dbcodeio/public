@@ -6077,8 +6077,6 @@
   "ID Token": "ID 權杖",
   "For servers that require the OpenID Connect ID token": "適用於需要 OpenID Connect ID 權杖的伺服器",
   "The token endpoint did not return an ID token. Check that the openid scope is requested.": "權杖端點未傳回 ID 權杖。請檢查是否要求了 openid 範圍。",
-  "Connect as the editor's schema (proxy authentication)": "以編輯器的結構描述身分連線（Proxy 驗證）",
-  "Each editor and notebook runs as user[schema] for the schema selected for it. Your DBA must grant CONNECT THROUGH for each schema. Ignored when Connect As is set or the username already contains [schema].": "每個編輯器和筆記本都會以 user[schema] 身分執行，對應其所選的結構描述。DBA 必須為每個結構描述授與 CONNECT THROUGH。設定了「連線身分」或使用者名稱已包含 [schema] 時會忽略此項。",
   "Could not connect as {0} through {1} ({2}). Running as {1}.": "無法透過 {1} 以 {0} 身分連線 ({2})。將以 {1} 身分執行。",
   "Invalid OBJECT_ID for {0} {1}": "{0} {1} 的 OBJECT_ID 無效",
   "ArcGIS sends the API key only over HTTPS. Use an https:// portal URL or turn on Enable SSL/TLS.": "ArcGIS 只會透過 HTTPS 傳送 API 金鑰。請使用 https:// 入口網站 URL，或開啟「啟用 SSL/TLS」。",
@@ -6907,7 +6905,6 @@
   "Account key is required.": "需要帳戶金鑰。",
   "SAS token is required.": "需要 SAS 權杖。",
   "Authentication profile is required.": "需要驗證設定檔。",
-  "Azure Queue Storage authentication profile must return Azure Storage, OAuth2 or command credentials.": "Azure Queue Storage 驗證設定檔必須傳回 Azure Storage、OAuth2 或命令認證。",
   "Azure Storage authentication profile method {0} is not supported.": "不支援 Azure Storage 驗證設定檔方法 {0}。",
   "Service principal sign-in needs a tenant ID, client ID and client secret.": "服務主體登入需要租用戶識別碼、用戶端識別碼和用戶端密碼。",
   "Azure Queue Storage did not respond within {0} seconds.": "Azure Queue Storage 未在 {0} 秒內回應。",
@@ -6918,5 +6915,15 @@
   "Azure Queue Storage cannot delete a single message.": "Azure Queue Storage 無法刪除單一訊息。",
   "Queue {0} already exists.": "佇列 {0} 已存在。",
   "Azure Queue Storage queues have no definition to script.": "Azure Queue Storage 佇列沒有可產生指令碼的定義。",
-  "Unknown command {0}. Azure Queue Storage supports QUEUES and LIST.": "未知的命令 {0}。Azure Queue Storage 支援 QUEUES 和 LIST。"
+  "Unknown command {0}. Azure Queue Storage supports QUEUES and LIST.": "未知的命令 {0}。Azure Queue Storage 支援 QUEUES 和 LIST。",
+  "Sign In As": "登入身分",
+  "Database user (GetClusterCredentials)": "資料庫使用者 (GetClusterCredentials)",
+  "Sign in as the Database User below. Provisioned clusters only, Serverless always uses your IAM identity.": "以下方的資料庫使用者身分登入。僅限佈建叢集，Serverless 一律使用你的 IAM 身分。",
+  "IAM identity (GetClusterCredentialsWithIAM)": "IAM 身分 (GetClusterCredentialsWithIAM)",
+  "Redshift maps your IAM identity to a database user and its groups. Provisioned clusters only, Serverless always uses your IAM identity.": "Redshift 會將你的 IAM 身分對應到資料庫使用者及其群組。僅限佈建叢集，Serverless 一律使用你的 IAM 身分。",
+  "Log in as each schema": "以各個結構描述身分登入",
+  "Uses proxy authentication to log in as your_user[schema] for whichever schema you work in. Each schema needs GRANT CONNECT THROUGH your_user.": "使用 Proxy 驗證，針對你所操作的結構描述以 your_user[schema] 登入。每個結構描述都需要 GRANT CONNECT THROUGH your_user。",
+  "Use your current Windows login or an existing Kerberos ticket on macOS and Linux. ClickHouse takes the user from the ticket.": "使用目前的 Windows 登入或 macOS 與 Linux 上既有的 Kerberos 票證。ClickHouse 從票證取得使用者。",
+  "{0} ({1}) Check that the signed-in identity has a Storage Queue Data role on the storage account: Storage Queue Data Reader to read messages, Storage Queue Data Contributor to change them.": "{0} ({1}) 請確認已登入的身分在儲存體帳戶上具有 Storage Queue Data 角色：讀取訊息需要 Storage Queue Data Reader，變更訊息需要 Storage Queue Data Contributor。",
+  "Azure Queue Storage needs an Azure Storage, Microsoft Entra ID or command authentication profile.": "Azure Queue Storage 需要 Azure Storage、Microsoft Entra ID 或命令類型的驗證設定檔。"
 }

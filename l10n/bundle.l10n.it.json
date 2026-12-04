@@ -6077,8 +6077,6 @@
   "ID Token": "Token ID",
   "For servers that require the OpenID Connect ID token": "Per i server che richiedono il token ID OpenID Connect",
   "The token endpoint did not return an ID token. Check that the openid scope is requested.": "L'endpoint del token non ha restituito un token ID. Verifica che venga richiesto l'ambito openid.",
-  "Connect as the editor's schema (proxy authentication)": "Connetti come schema dell'editor (autenticazione proxy)",
-  "Each editor and notebook runs as user[schema] for the schema selected for it. Your DBA must grant CONNECT THROUGH for each schema. Ignored when Connect As is set or the username already contains [schema].": "Ogni editor e notebook viene eseguito come user[schema] per lo schema selezionato. Il DBA deve concedere CONNECT THROUGH per ogni schema. Ignorato quando \"Connetti come\" è impostato o il nome utente contiene già [schema].",
   "Could not connect as {0} through {1} ({2}). Running as {1}.": "Impossibile connettersi come {0} tramite {1} ({2}). Esecuzione come {1}.",
   "Invalid OBJECT_ID for {0} {1}": "OBJECT_ID non valido per {0} {1}",
   "ArcGIS sends the API key only over HTTPS. Use an https:// portal URL or turn on Enable SSL/TLS.": "ArcGIS invia la chiave API solo tramite HTTPS. Usa un URL del portale https:// o attiva Abilita SSL/TLS.",
@@ -6907,7 +6905,6 @@
   "Account key is required.": "La chiave dell'account è obbligatoria.",
   "SAS token is required.": "Il token SAS è obbligatorio.",
   "Authentication profile is required.": "Il profilo di autenticazione è obbligatorio.",
-  "Azure Queue Storage authentication profile must return Azure Storage, OAuth2 or command credentials.": "Il profilo di autenticazione di Azure Queue Storage deve restituire credenziali Azure Storage, OAuth2 o di comando.",
   "Azure Storage authentication profile method {0} is not supported.": "Il metodo {0} del profilo di autenticazione Azure Storage non è supportato.",
   "Service principal sign-in needs a tenant ID, client ID and client secret.": "L'accesso con un'entità servizio richiede un ID tenant, un ID client e un segreto client.",
   "Azure Queue Storage did not respond within {0} seconds.": "Azure Queue Storage non ha risposto entro {0} secondi.",
@@ -6918,5 +6915,15 @@
   "Azure Queue Storage cannot delete a single message.": "Azure Queue Storage non può eliminare un singolo messaggio.",
   "Queue {0} already exists.": "La coda {0} esiste già.",
   "Azure Queue Storage queues have no definition to script.": "Le code di Azure Queue Storage non hanno una definizione da generare come script.",
-  "Unknown command {0}. Azure Queue Storage supports QUEUES and LIST.": "Comando sconosciuto {0}. Azure Queue Storage supporta QUEUES e LIST."
+  "Unknown command {0}. Azure Queue Storage supports QUEUES and LIST.": "Comando sconosciuto {0}. Azure Queue Storage supporta QUEUES e LIST.",
+  "Sign In As": "Accedi come",
+  "Database user (GetClusterCredentials)": "Utente del database (GetClusterCredentials)",
+  "Sign in as the Database User below. Provisioned clusters only, Serverless always uses your IAM identity.": "Accedi come l'utente del database indicato qui sotto. Solo cluster con provisioning, Serverless usa sempre la tua identità IAM.",
+  "IAM identity (GetClusterCredentialsWithIAM)": "Identità IAM (GetClusterCredentialsWithIAM)",
+  "Redshift maps your IAM identity to a database user and its groups. Provisioned clusters only, Serverless always uses your IAM identity.": "Redshift associa la tua identità IAM a un utente del database e ai suoi gruppi. Solo cluster con provisioning, Serverless usa sempre la tua identità IAM.",
+  "Log in as each schema": "Accedi come ciascuno schema",
+  "Uses proxy authentication to log in as your_user[schema] for whichever schema you work in. Each schema needs GRANT CONNECT THROUGH your_user.": "Usa l'autenticazione proxy per accedere come your_user[schema] per lo schema in cui lavori. Ogni schema richiede GRANT CONNECT THROUGH your_user.",
+  "Use your current Windows login or an existing Kerberos ticket on macOS and Linux. ClickHouse takes the user from the ticket.": "Usa l'accesso Windows corrente o un ticket Kerberos esistente su macOS e Linux. ClickHouse ricava l'utente dal ticket.",
+  "{0} ({1}) Check that the signed-in identity has a Storage Queue Data role on the storage account: Storage Queue Data Reader to read messages, Storage Queue Data Contributor to change them.": "{0} ({1}) Verifica che l'identità connessa abbia un ruolo Storage Queue Data sull'account di archiviazione: Storage Queue Data Reader per leggere i messaggi, Storage Queue Data Contributor per modificarli.",
+  "Azure Queue Storage needs an Azure Storage, Microsoft Entra ID or command authentication profile.": "Azure Queue Storage richiede un profilo di autenticazione Azure Storage, Microsoft Entra ID o di comando."
 }

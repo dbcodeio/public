@@ -1,5 +1,28 @@
 # CHANGELOG
 
+## 1.39.5 - 2026-12-04
+
+### Changed
+
+- Azure Queue Storage: Graduated from Preview.
+- ClickHouse: Added Integrated (Kerberos) sign-in. #1284
+- Oracle: "Log in as each schema" (was "Connect as the editor's schema") now covers the explorer too. #1264
+- Redshift: Added signing in to provisioned clusters as your IAM identity. #1281
+
+### Fixed
+
+- Connections: Fixed authentication profile settings not showing on new connections.
+- Azure Queue Storage: Clearer error when Azure refuses a request.
+- Explorer: Multi-select actions continue past a failed item.
+- CLI: Fixed Integrated (Kerberos) connections.
+- ClickHouse: Fixed SSL connections through a tunnel. #1285
+- Couchbase: Fixed text containing a backslash being saved with the backslash read as an escape.
+- Favorites: Fixed Delete and Purge on favorited queues.
+- Query Builder: Row limit uses FETCH FIRST on Oracle, Db2, Derby and Firebird, and TOP on Access.
+- Redshift: Fixed overloaded functions and procedures listing as one.
+- Editor: Fixed a semicolon or `--` inside a comment or string breaking the statement on Oracle, ClickHouse, Trino and other drivers. #1282
+- Editor: No more keyword suggestions while typing inside a string literal, in the editor and the grid WHERE box.
+
 ## 1.39.4 - 2026-11-20
 
 ### Changed

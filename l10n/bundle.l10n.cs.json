@@ -6077,8 +6077,6 @@
   "ID Token": "ID token",
   "For servers that require the OpenID Connect ID token": "Pro servery, které vyžadují ID token OpenID Connect",
   "The token endpoint did not return an ID token. Check that the openid scope is requested.": "Koncový bod tokenu nevrátil ID token. Zkontrolujte, že je požadován obor openid.",
-  "Connect as the editor's schema (proxy authentication)": "Připojit jako schéma editoru (ověřování proxy)",
-  "Each editor and notebook runs as user[schema] for the schema selected for it. Your DBA must grant CONNECT THROUGH for each schema. Ignored when Connect As is set or the username already contains [schema].": "Každý editor a poznámkový blok běží jako user[schema] pro schéma, které je v něm vybráno. Správce databáze musí udělit CONNECT THROUGH pro každé schéma. Ignoruje se, když je nastaveno „Připojit jako“ nebo uživatelské jméno již obsahuje [schema].",
   "Could not connect as {0} through {1} ({2}). Running as {1}.": "Nelze se připojit jako {0} přes {1} ({2}). Spouští se jako {1}.",
   "Invalid OBJECT_ID for {0} {1}": "Neplatné OBJECT_ID pro {0} {1}",
   "ArcGIS sends the API key only over HTTPS. Use an https:// portal URL or turn on Enable SSL/TLS.": "ArcGIS odesílá klíč API pouze přes HTTPS. Použijte adresu URL portálu https:// nebo zapněte Povolit SSL/TLS.",
@@ -6907,7 +6905,6 @@
   "Account key is required.": "Klíč účtu je povinný.",
   "SAS token is required.": "Token SAS je povinný.",
   "Authentication profile is required.": "Ověřovací profil je povinný.",
-  "Azure Queue Storage authentication profile must return Azure Storage, OAuth2 or command credentials.": "Ověřovací profil Azure Queue Storage musí vracet přihlašovací údaje Azure Storage, OAuth2 nebo příkazu.",
   "Azure Storage authentication profile method {0} is not supported.": "Metoda {0} ověřovacího profilu Azure Storage není podporována.",
   "Service principal sign-in needs a tenant ID, client ID and client secret.": "Přihlášení instančním objektem vyžaduje ID tenanta, ID klienta a tajný klíč klienta.",
   "Azure Queue Storage did not respond within {0} seconds.": "Azure Queue Storage neodpověděla do {0} sekund.",
@@ -6918,5 +6915,15 @@
   "Azure Queue Storage cannot delete a single message.": "Azure Queue Storage nemůže odstranit jednotlivou zprávu.",
   "Queue {0} already exists.": "Fronta {0} již existuje.",
   "Azure Queue Storage queues have no definition to script.": "Fronty Azure Queue Storage nemají definici, kterou by šlo vygenerovat jako skript.",
-  "Unknown command {0}. Azure Queue Storage supports QUEUES and LIST.": "Neznámý příkaz {0}. Azure Queue Storage podporuje QUEUES a LIST."
+  "Unknown command {0}. Azure Queue Storage supports QUEUES and LIST.": "Neznámý příkaz {0}. Azure Queue Storage podporuje QUEUES a LIST.",
+  "Sign In As": "Přihlásit jako",
+  "Database user (GetClusterCredentials)": "Uživatel databáze (GetClusterCredentials)",
+  "Sign in as the Database User below. Provisioned clusters only, Serverless always uses your IAM identity.": "Přihlášení jako uživatel databáze uvedený níže. Pouze zřízené clustery, Serverless vždy používá vaši identitu IAM.",
+  "IAM identity (GetClusterCredentialsWithIAM)": "Identita IAM (GetClusterCredentialsWithIAM)",
+  "Redshift maps your IAM identity to a database user and its groups. Provisioned clusters only, Serverless always uses your IAM identity.": "Redshift namapuje vaši identitu IAM na uživatele databáze a jeho skupiny. Pouze zřízené clustery, Serverless vždy používá vaši identitu IAM.",
+  "Log in as each schema": "Přihlašovat se jako každé schéma",
+  "Uses proxy authentication to log in as your_user[schema] for whichever schema you work in. Each schema needs GRANT CONNECT THROUGH your_user.": "Používá ověřování přes proxy k přihlášení jako your_user[schema] pro schéma, ve kterém pracujete. Každé schéma vyžaduje GRANT CONNECT THROUGH your_user.",
+  "Use your current Windows login or an existing Kerberos ticket on macOS and Linux. ClickHouse takes the user from the ticket.": "Použije aktuální přihlášení do Windows nebo existující lístek Kerberos v systémech macOS a Linux. ClickHouse převezme uživatele z lístku.",
+  "{0} ({1}) Check that the signed-in identity has a Storage Queue Data role on the storage account: Storage Queue Data Reader to read messages, Storage Queue Data Contributor to change them.": "{0} ({1}) Zkontrolujte, zda má přihlášená identita v účtu úložiště roli Storage Queue Data: Storage Queue Data Reader pro čtení zpráv, Storage Queue Data Contributor pro jejich změnu.",
+  "Azure Queue Storage needs an Azure Storage, Microsoft Entra ID or command authentication profile.": "Azure Queue Storage vyžaduje ověřovací profil typu Azure Storage, Microsoft Entra ID nebo příkaz."
 }
