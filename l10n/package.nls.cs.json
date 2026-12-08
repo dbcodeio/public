@@ -402,9 +402,6 @@
   "By Status": "Podle stavu",
   "By Row Count": "Podle počtu řádků",
   "Search": "Hledat",
-  "Clear Search": "Vymazat hledání",
-  "Cancel search": "Zrušit hledání",
-  "Search database": "Hledat v databázi",
   "Search Data...": "Hledat data...",
   "Describe Table": "Popsat tabulku",
   "Refresh Data": "Aktualizovat data",
@@ -482,5 +479,6 @@
   "Refresh Monitoring": "Obnovit sledování",
   "Copy Table Name": "Kopírovat název tabulky",
   "Open on Map": "Otevřít na mapě",
-  "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "Zobrazit odkaz nad každým řádkem souboru `.env`, kde DBCode našel databázi, pro připojení jedním kliknutím. Vyžaduje `#dbcode.discovery.enabled#`."
+  "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "Zobrazit odkaz nad každým řádkem souboru `.env`, kde DBCode našel databázi, pro připojení jedním kliknutím. Vyžaduje `#dbcode.discovery.enabled#`.",
+  "Show a profile of each column's values under the column names in data grids.": "Zobrazit v datových mřížkách pod názvy sloupců profil hodnot každého sloupce."
 }

@@ -402,9 +402,6 @@
   "By Status": "ステータスで",
   "By Row Count": "行数で",
   "Search": "検索",
-  "Clear Search": "検索をクリア",
-  "Cancel search": "検索をキャンセル",
-  "Search database": "データベースを検索",
   "Search Data...": "データを検索...",
   "Describe Table": "テーブルの記述",
   "Refresh Data": "データの更新",
@@ -482,5 +479,6 @@
   "Refresh Monitoring": "モニタリングを更新",
   "Copy Table Name": "テーブル名をコピー",
   "Open on Map": "マップで開く",
-  "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "DBCode がデータベースを見つけた `.env` ファイルの各行の上にリンクを表示し、ワンクリックで接続できるようにします。`#dbcode.discovery.enabled#` が必要です。"
+  "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "DBCode がデータベースを見つけた `.env` ファイルの各行の上にリンクを表示し、ワンクリックで接続できるようにします。`#dbcode.discovery.enabled#` が必要です。",
+  "Show a profile of each column's values under the column names in data grids.": "データグリッドの列名の下に、各列の値のプロファイルを表示します。"
 }

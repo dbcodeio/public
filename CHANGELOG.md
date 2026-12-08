@@ -1,5 +1,27 @@
 # CHANGELOG
 
+## 1.39.6 - 2026-12-08
+
+### Changed
+
+- Grid: Added Column Profiles, a chart and counts under each column header. #1073
+- Data: Search Data on a table, schema, database or connection opens one Search Data tab that lists matching tables with their rows in a grid.
+- ERD, Query Builder: Tables show their table and column comments.
+- Explore: Free for charting one field. Second fields, pivot, trend lines, drill-down and AI remain Pro.
+- Monitoring: Free for sessions and system info. Other tabs and kill/cancel remain Pro.
+- Connections: Search opens Quick Open, which now finds loaded columns and can reveal results in the explorer.
+- PocketBase: Added support for PocketBase.
+- Notebooks: Python cells show pandas, polars and Arrow DataFrames, and Spark DataFrames passed to display(), in the results grid. #1283
+- Query Builder: Free for single-table queries. Joins, aggregates, saving and AI remain Pro.
+
+### Fixed
+
+- Explore: Text such as "12" or "1/2" no longer counts as a date, and identical documents count as one value.
+- Notebooks: Ctrl+Enter keeps the cursor and selection in the cell when Jupyter's keymap is installed.
+- PostgreSQL: Search Data and grid "contains" filters no longer fail on tsvector, tsquery, interval, box and other non-text columns.
+- Pro: Starting a trial from an in-panel offer no longer asks twice.
+- Query Builder: Limit works on Teradata instead of writing LIMIT, which Teradata rejects.
+
 ## 1.39.5 - 2026-12-04
 
 ### Changed

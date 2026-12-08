@@ -402,9 +402,6 @@
   "By Status": "Por estado",
   "By Row Count": "Por número de filas",
   "Search": "Buscar",
-  "Clear Search": "Borrar búsqueda",
-  "Cancel search": "Cancelar búsqueda",
-  "Search database": "Buscar en la base de datos",
   "Search Data...": "Buscar datos...",
   "Describe Table": "Describir tabla",
   "Refresh Data": "Actualizar datos",
@@ -482,5 +479,6 @@
   "Refresh Monitoring": "Actualizar monitorización",
   "Copy Table Name": "Copiar nombre de tabla",
   "Open on Map": "Abrir en el mapa",
-  "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "Muestra un enlace sobre cada línea de un archivo `.env` donde DBCode encontró una base de datos, para conectarse con un clic. Requiere `#dbcode.discovery.enabled#`."
+  "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "Muestra un enlace sobre cada línea de un archivo `.env` donde DBCode encontró una base de datos, para conectarse con un clic. Requiere `#dbcode.discovery.enabled#`.",
+  "Show a profile of each column's values under the column names in data grids.": "Muestra un perfil de los valores de cada columna bajo los nombres de columna en las cuadrículas de datos."
 }

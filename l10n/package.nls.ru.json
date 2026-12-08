@@ -402,9 +402,6 @@
   "By Status": "По статусу",
   "By Row Count": "По количеству строк",
   "Search": "Поиск",
-  "Clear Search": "Очистить поиск",
-  "Cancel search": "Отменить поиск",
-  "Search database": "Искать в базе данных",
   "Search Data...": "Поиск данных...",
   "Describe Table": "Описать таблицу",
   "Refresh Data": "Обновить данные",
@@ -482,5 +479,6 @@
   "Refresh Monitoring": "Обновить мониторинг",
   "Copy Table Name": "Копировать имя таблицы",
   "Open on Map": "Открыть на карте",
-  "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "Показывать ссылку над каждой строкой файла `.env`, где DBCode нашёл базу данных, чтобы подключиться к ней в один клик. Требуется `#dbcode.discovery.enabled#`."
+  "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "Показывать ссылку над каждой строкой файла `.env`, где DBCode нашёл базу данных, чтобы подключиться к ней в один клик. Требуется `#dbcode.discovery.enabled#`.",
+  "Show a profile of each column's values under the column names in data grids.": "Показывать профиль значений каждого столбца под именами столбцов в сетках данных."
 }

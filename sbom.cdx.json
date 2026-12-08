@@ -1,16 +1,16 @@
 {
 	"bomFormat": "CycloneDX",
 	"specVersion": "1.6",
-	"serialNumber": "urn:uuid:cef7d841-36d4-c398-95bb-603fc0fb5315",
+	"serialNumber": "urn:uuid:25d46fc1-7bf2-863a-2cfd-e4c5820221ba",
 	"version": 1,
 	"metadata": {
 		"component": {
 			"type": "application",
 			"name": "dbcode",
-			"version": "1.39.5",
+			"version": "1.39.6",
 			"publisher": "dbcode",
 			"description": "SQL & database client for Postgres, MySQL, SQL Server, SQLite, MongoDB, Oracle and 100+ more, in VS Code, Cursor and Windsurf. Query and edit data, ER diagrams, SQL notebooks. Built-in MCP and Copilot tools give your AI agent the same connections, with the permissions you set.",
-			"purl": "pkg:generic/dbcode@1.39.5",
+			"purl": "pkg:generic/dbcode@1.39.6",
 			"externalReferences": [
 				{
 					"type": "website",
@@ -3979,26 +3979,6 @@
 				{
 					"type": "website",
 					"url": "yargs/cliui"
-				}
-			]
-		},
-		{
-			"type": "library",
-			"name": "@isaacs/fs-minipass",
-			"version": "4.0.1",
-			"purl": "pkg:npm/%40isaacs%2Ffs-minipass@4.0.1",
-			"licenses": [
-				{
-					"license": {
-						"id": "ISC"
-					}
-				}
-			],
-			"publisher": "Isaac Z. Schlueter",
-			"externalReferences": [
-				{
-					"type": "website",
-					"url": "https://github.com/npm/fs-minipass"
 				}
 			]
 		},
@@ -10926,26 +10906,6 @@
 		},
 		{
 			"type": "library",
-			"name": "chownr",
-			"version": "3.0.0",
-			"purl": "pkg:npm/chownr@3.0.0",
-			"licenses": [
-				{
-					"license": {
-						"id": "BlueOak-1.0.0"
-					}
-				}
-			],
-			"publisher": "Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)",
-			"externalReferences": [
-				{
-					"type": "website",
-					"url": "https://github.com/isaacs/chownr"
-				}
-			]
-		},
-		{
-			"type": "library",
 			"name": "chromadb",
 			"version": "3.4.3",
 			"purl": "pkg:npm/chromadb@3.4.3",
@@ -12012,8 +11972,8 @@
 		{
 			"type": "library",
 			"name": "csv-parse",
-			"version": "5.6.0",
-			"purl": "pkg:npm/csv-parse@5.6.0",
+			"version": "7.0.3",
+			"purl": "pkg:npm/csv-parse@7.0.3",
 			"licenses": [
 				{
 					"license": {
@@ -19408,26 +19368,6 @@
 		},
 		{
 			"type": "library",
-			"name": "minizlib",
-			"version": "3.1.0",
-			"purl": "pkg:npm/minizlib@3.1.0",
-			"licenses": [
-				{
-					"license": {
-						"id": "MIT"
-					}
-				}
-			],
-			"publisher": "Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)",
-			"externalReferences": [
-				{
-					"type": "website",
-					"url": "https://github.com/isaacs/minizlib"
-				}
-			]
-		},
-		{
-			"type": "library",
 			"name": "mkdirp",
 			"version": "0.5.6",
 			"purl": "pkg:npm/mkdirp@0.5.6",
@@ -24869,8 +24809,8 @@
 		{
 			"type": "library",
 			"name": "tar",
-			"version": "7.5.24",
-			"purl": "pkg:npm/tar@7.5.24",
+			"version": "8.0.2",
+			"purl": "pkg:npm/tar@8.0.2",
 			"licenses": [
 				{
 					"license": {
@@ -26772,8 +26712,8 @@
 		{
 			"type": "library",
 			"name": "websocket-driver",
-			"version": "0.8.1",
-			"purl": "pkg:npm/websocket-driver@0.8.1",
+			"version": "0.8.2",
+			"purl": "pkg:npm/websocket-driver@0.8.2",
 			"licenses": [
 				{
 					"license": {
@@ -27338,26 +27278,6 @@
 				{
 					"license": {
 						"id": "ISC"
-					}
-				}
-			],
-			"publisher": "Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me/)",
-			"externalReferences": [
-				{
-					"type": "website",
-					"url": "https://github.com/isaacs/yallist"
-				}
-			]
-		},
-		{
-			"type": "library",
-			"name": "yallist",
-			"version": "5.0.0",
-			"purl": "pkg:npm/yallist@5.0.0",
-			"licenses": [
-				{
-					"license": {
-						"id": "BlueOak-1.0.0"
 					}
 				}
 			],
