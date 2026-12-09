@@ -402,9 +402,6 @@
   "By Status": "按状态",
   "By Row Count": "按行数",
   "Search": "搜索",
-  "Clear Search": "清除搜索",
-  "Cancel search": "取消搜索",
-  "Search database": "搜索数据库",
   "Search Data...": "搜索数据...",
   "Describe Table": "描述表",
   "Refresh Data": "刷新数据",
@@ -482,5 +479,6 @@
   "Refresh Monitoring": "刷新监控",
   "Copy Table Name": "复制表名",
   "Open on Map": "在地图上打开",
-  "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "在 `.env` 文件中 DBCode 发现数据库的每一行上方显示一个链接，一键即可连接。需要启用 `#dbcode.discovery.enabled#`。"
+  "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "在 `.env` 文件中 DBCode 发现数据库的每一行上方显示一个链接，一键即可连接。需要启用 `#dbcode.discovery.enabled#`。",
+  "Show a profile of each column's values under the column names in data grids.": "在数据网格的列名下方显示每列值的概况。"
 }

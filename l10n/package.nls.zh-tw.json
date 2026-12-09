@@ -402,9 +402,6 @@
   "By Status": "依狀態",
   "By Row Count": "依資料列數",
   "Search": "搜尋",
-  "Clear Search": "清除搜尋",
-  "Cancel search": "取消搜尋",
-  "Search database": "搜尋資料庫",
   "Search Data...": "搜尋資料...",
   "Describe Table": "描述資料表",
   "Refresh Data": "重新整理資料",
@@ -482,5 +479,6 @@
   "Refresh Monitoring": "重新整理監控",
   "Copy Table Name": "複製資料表名稱",
   "Open on Map": "在地圖上開啟",
-  "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "在 `.env` 檔案中 DBCode 找到資料庫的每一行上方顯示連結，一鍵即可連線。需要啟用 `#dbcode.discovery.enabled#`。"
+  "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "在 `.env` 檔案中 DBCode 找到資料庫的每一行上方顯示連結，一鍵即可連線。需要啟用 `#dbcode.discovery.enabled#`。",
+  "Show a profile of each column's values under the column names in data grids.": "在資料格線的欄名下方顯示每欄值的概況。"
 }

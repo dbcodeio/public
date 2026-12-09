@@ -1,5 +1,66 @@
 # CHANGELOG
 
+## 1.39.6 - 2026-12-08
+
+### Changed
+
+- Grid: Added Column Profiles, a chart and counts under each column header. #1073
+- Data: Search Data on a table, schema, database or connection opens one Search Data tab that lists matching tables with their rows in a grid.
+- ERD, Query Builder: Tables show their table and column comments.
+- Explore: Free for charting one field. Second fields, pivot, trend lines, drill-down and AI remain Pro.
+- Monitoring: Free for sessions and system info. Other tabs and kill/cancel remain Pro.
+- Connections: Search opens Quick Open, which now finds loaded columns and can reveal results in the explorer.
+- PocketBase: Added support for PocketBase.
+- Notebooks: Python cells show pandas, polars and Arrow DataFrames, and Spark DataFrames passed to display(), in the results grid. #1283
+- Query Builder: Free for single-table queries. Joins, aggregates, saving and AI remain Pro.
+
+### Fixed
+
+- Explore: Text such as "12" or "1/2" no longer counts as a date, and identical documents count as one value.
+- Notebooks: Ctrl+Enter keeps the cursor and selection in the cell when Jupyter's keymap is installed.
+- PostgreSQL: Search Data and grid "contains" filters no longer fail on tsvector, tsquery, interval, box and other non-text columns.
+- Pro: Starting a trial from an in-panel offer no longer asks twice.
+- Query Builder: Limit works on Teradata instead of writing LIMIT, which Teradata rejects.
+
+## 1.39.5 - 2026-12-04
+
+### Changed
+
+- Azure Queue Storage: Graduated from Preview.
+- ClickHouse: Added Integrated (Kerberos) sign-in. #1284
+- Oracle: "Log in as each schema" (was "Connect as the editor's schema") now covers the explorer too. #1264
+- Redshift: Added signing in to provisioned clusters as your IAM identity. #1281
+
+### Fixed
+
+- Connections: Fixed authentication profile settings not showing on new connections.
+- Azure Queue Storage: Clearer error when Azure refuses a request.
+- Explorer: Multi-select actions continue past a failed item.
+- CLI: Fixed Integrated (Kerberos) connections.
+- ClickHouse: Fixed SSL connections through a tunnel. #1285
+- Couchbase: Fixed text containing a backslash being saved with the backslash read as an escape.
+- Favorites: Fixed Delete and Purge on favorited queues.
+- Query Builder: Row limit uses FETCH FIRST on Oracle, Db2, Derby and Firebird, and TOP on Access.
+- Redshift: Fixed overloaded functions and procedures listing as one.
+- Editor: Fixed a semicolon or `--` inside a comment or string breaking the statement on Oracle, ClickHouse, Trino and other drivers. #1282
+- Editor: No more keyword suggestions while typing inside a string literal, in the editor and the grid WHERE box.
+
+## 1.39.4 - 2026-11-20
+
+### Changed
+
+- Azure Queue Storage: Preview support added.
+- Table Designer: ClickHouse tables open in the Table Designer.
+- Grid: Subtly highlight the row of the focused cell.
+
+### Fixed
+
+- Cassandra: Fixed WHERE filters with more than one condition, or ending in ALLOW FILTERING, failing with a syntax error. #1280
+- ClickHouse: Running an ALTER TABLE UPDATE or DELETE with a WHERE clause no longer asks to confirm a missing WHERE clause.
+- Results: Fixed Ctrl+click on row numbers not selecting multiple rows on Windows and Linux.
+- H2: Picking an existing `.mv.db` file now opens that database instead of creating an empty `.mv.db.mv.db` next to it. #1278
+- Query Builder: IN list values with leading or trailing spaces or commas are kept when picked, and a quoted item such as 'A  ' is used as written.
+
 ## 1.39.3 - 2026-11-13
 
 ### Changed

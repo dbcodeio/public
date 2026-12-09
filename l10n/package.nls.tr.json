@@ -402,9 +402,6 @@
   "By Status": "Duruma göre",
   "By Row Count": "Satır sayısına göre",
   "Search": "Ara",
-  "Clear Search": "Aramayı temizle",
-  "Cancel search": "Aramayı iptal et",
-  "Search database": "Veritabanında ara",
   "Search Data...": "Verilerde ara...",
   "Describe Table": "Tabloyu Açıkla",
   "Refresh Data": "Verileri yenile",
@@ -482,5 +479,6 @@
   "Refresh Monitoring": "İzlemeyi Yenile",
   "Copy Table Name": "Tablo Adını Kopyala",
   "Open on Map": "Haritada aç",
-  "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "DBCode'un veritabanı bulduğu `.env` dosyasındaki her satırın üstünde, tek tıkla bağlanmak için bir bağlantı gösterir. `#dbcode.discovery.enabled#` gerektirir."
+  "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "DBCode'un veritabanı bulduğu `.env` dosyasındaki her satırın üstünde, tek tıkla bağlanmak için bir bağlantı gösterir. `#dbcode.discovery.enabled#` gerektirir.",
+  "Show a profile of each column's values under the column names in data grids.": "Veri kılavuzlarında sütun adlarının altında her sütunun değerlerinin profilini gösterir."
 }
