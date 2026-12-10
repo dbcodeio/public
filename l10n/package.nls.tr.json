@@ -51,7 +51,7 @@
   "Tunnels": "Tüneller",
   "History": "Geçmiş",
   "Account": "Hesap",
-  "No tunnels created.\n[Add New Tunnel](command:dbcode.tunnels.add)": "Tünel oluşturulmadı.",
+  "No tunnels created.\n[Add New Tunnel](command:dbcode.tunnels.add)": "Tünel oluşturulmadı.\n[Yeni Tünel Ekle](command:dbcode.tunnels.add)",
   "Connection ID": "Bağlantı Kimliği",
   "Tunnel ID to connect through": "Bağlanılacak tünel kimliği",
   "Connection Type": "Bağlantı Türü",
@@ -170,7 +170,7 @@
   "Wrap cell text in the results.": "Sonuçlarda hücre metnini kaydır.",
   "Export / Share": "Dışa Aktar / Paylaş",
   "Import Connections": "Bağlantıları İçe Aktar",
-  "No connections created.\n[Add Connection](command:dbcode.connections.add)\n[Import Connections](command:dbcode.connections.import)\n[Explore With a Sample Database](command:dbcode.connections.sample)\n": "Bağlantı oluşturulmadı.",
+  "No connections created.\n[Add Connection](command:dbcode.connections.add)\n[Import Connections](command:dbcode.connections.import)\n[Explore With a Sample Database](command:dbcode.connections.sample)\n": "Bağlantı oluşturulmadı.\n[Bağlantı Ekle](command:dbcode.connections.add)\n[Bağlantıları İçe Aktar](command:dbcode.connections.import)\n[Örnek Veritabanıyla Keşfet](command:dbcode.connections.sample)\n",
   " The code lense will provide inline actions for executing queries.": "Kod mercek, sorguları çalıştırmak için satır içi eylemler sağlar.",
   "Remove License": "Lisansı Kaldır",
   "Column Mapping": "Sütun Eşleme",
@@ -401,8 +401,6 @@
   "By Name": "Ada göre",
   "By Status": "Duruma göre",
   "By Row Count": "Satır sayısına göre",
-  "Search": "Ara",
-  "Search Data...": "Verilerde ara...",
   "Describe Table": "Tabloyu Açıkla",
   "Refresh Data": "Verileri yenile",
   "Cancel": "İptal",
@@ -480,5 +478,6 @@
   "Copy Table Name": "Tablo Adını Kopyala",
   "Open on Map": "Haritada aç",
   "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "DBCode'un veritabanı bulduğu `.env` dosyasındaki her satırın üstünde, tek tıkla bağlanmak için bir bağlantı gösterir. `#dbcode.discovery.enabled#` gerektirir.",
-  "Show a profile of each column's values under the column names in data grids.": "Veri kılavuzlarında sütun adlarının altında her sütunun değerlerinin profilini gösterir."
+  "Show a profile of each column's values under the column names in data grids.": "Veri kılavuzlarında sütun adlarının altında her sütunun değerlerinin profilini gösterir.",
+  "Search...": "Ara..."
 }

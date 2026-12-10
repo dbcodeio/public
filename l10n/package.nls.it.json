@@ -51,7 +51,7 @@
   "Tunnels": "Tunnel",
   "History": "Cronologia",
   "Account": "Account",
-  "No tunnels created.\n[Add New Tunnel](command:dbcode.tunnels.add)": "Nessun tunnel creato.",
+  "No tunnels created.\n[Add New Tunnel](command:dbcode.tunnels.add)": "Nessun tunnel creato.\n[Aggiungi nuovo tunnel](command:dbcode.tunnels.add)",
   "Connection ID": "ID connessione",
   "Tunnel ID to connect through": "ID tunnel da utilizzare per la connessione",
   "Connection Type": "Tipo di connessione",
@@ -170,7 +170,7 @@
   "Wrap cell text in the results.": "Disponi il testo della cella su più righe nei risultati.",
   "Export / Share": "Esporta / Condividi",
   "Import Connections": "Importa connessioni",
-  "No connections created.\n[Add Connection](command:dbcode.connections.add)\n[Import Connections](command:dbcode.connections.import)\n[Explore With a Sample Database](command:dbcode.connections.sample)\n": "Nessuna connessione creata.",
+  "No connections created.\n[Add Connection](command:dbcode.connections.add)\n[Import Connections](command:dbcode.connections.import)\n[Explore With a Sample Database](command:dbcode.connections.sample)\n": "Nessuna connessione creata.\n[Aggiungi Connessione](command:dbcode.connections.add)\n[Importa connessioni](command:dbcode.connections.import)\n[Esplora con un Database di Esempio](command:dbcode.connections.sample)\n",
   " The code lense will provide inline actions for executing queries.": "Il code lens fornirà azioni inline per l'esecuzione di query.",
   "Remove License": "Rimuovi licenza",
   "Column Mapping": "Mappatura colonne",
@@ -401,8 +401,6 @@
   "By Name": "Per nome",
   "By Status": "Per stato",
   "By Row Count": "Per numero di righe",
-  "Search": "Cerca",
-  "Search Data...": "Cerca dati...",
   "Describe Table": "Descrivi tabella",
   "Refresh Data": "Aggiorna dati",
   "Cancel": "Annulla",
@@ -480,5 +478,6 @@
   "Copy Table Name": "Copia nome tabella",
   "Open on Map": "Apri sulla mappa",
   "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "Mostra un link sopra ogni riga di un file `.env` in cui DBCode ha trovato un database, per connettersi con un clic. Richiede `#dbcode.discovery.enabled#`.",
-  "Show a profile of each column's values under the column names in data grids.": "Mostra un profilo dei valori di ogni colonna sotto i nomi delle colonne nelle griglie dati."
+  "Show a profile of each column's values under the column names in data grids.": "Mostra un profilo dei valori di ogni colonna sotto i nomi delle colonne nelle griglie dati.",
+  "Search...": "Cerca..."
 }

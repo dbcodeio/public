@@ -51,7 +51,7 @@
   "Tunnels": "Туннели",
   "History": "История",
   "Account": "Учетная запись",
-  "No tunnels created.\n[Add New Tunnel](command:dbcode.tunnels.add)": "Туннели не созданы.",
+  "No tunnels created.\n[Add New Tunnel](command:dbcode.tunnels.add)": "Туннели не созданы.\n[Добавить новый туннель](command:dbcode.tunnels.add)",
   "Connection ID": "ID подключения",
   "Tunnel ID to connect through": "ID туннеля для подключения",
   "Connection Type": "Тип подключения",
@@ -170,7 +170,7 @@
   "Wrap cell text in the results.": "Переносить текст в ячейках результатов.",
   "Export / Share": "Экспорт / Общий доступ",
   "Import Connections": "Импорт подключений",
-  "No connections created.\n[Add Connection](command:dbcode.connections.add)\n[Import Connections](command:dbcode.connections.import)\n[Explore With a Sample Database](command:dbcode.connections.sample)\n": "Нет созданных подключений.",
+  "No connections created.\n[Add Connection](command:dbcode.connections.add)\n[Import Connections](command:dbcode.connections.import)\n[Explore With a Sample Database](command:dbcode.connections.sample)\n": "Нет созданных подключений.\n[Добавить подключение](command:dbcode.connections.add)\n[Импорт подключений](command:dbcode.connections.import)\n[Исследовать с примером базы данных](command:dbcode.connections.sample)\n",
   " The code lense will provide inline actions for executing queries.": "Code Lens предоставляет встроенные действия для выполнения запросов.",
   "Remove License": "Удалить лицензию",
   "Column Mapping": "Сопоставление столбцов",
@@ -401,8 +401,6 @@
   "By Name": "По имени",
   "By Status": "По статусу",
   "By Row Count": "По количеству строк",
-  "Search": "Поиск",
-  "Search Data...": "Поиск данных...",
   "Describe Table": "Описать таблицу",
   "Refresh Data": "Обновить данные",
   "Cancel": "Отмена",
@@ -480,5 +478,6 @@
   "Copy Table Name": "Копировать имя таблицы",
   "Open on Map": "Открыть на карте",
   "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "Показывать ссылку над каждой строкой файла `.env`, где DBCode нашёл базу данных, чтобы подключиться к ней в один клик. Требуется `#dbcode.discovery.enabled#`.",
-  "Show a profile of each column's values under the column names in data grids.": "Показывать профиль значений каждого столбца под именами столбцов в сетках данных."
+  "Show a profile of each column's values under the column names in data grids.": "Показывать профиль значений каждого столбца под именами столбцов в сетках данных.",
+  "Search...": "Поиск..."
 }

@@ -51,7 +51,7 @@
   "Tunnels": "トンネル",
   "History": "履歴",
   "Account": "アカウント",
-  "No tunnels created.\n[Add New Tunnel](command:dbcode.tunnels.add)": "トンネルが作成されていません。[新しいトンネルを追加](command:dbcode.tunnels.add)",
+  "No tunnels created.\n[Add New Tunnel](command:dbcode.tunnels.add)": "トンネルが作成されていません。[新しいトンネルを追加](command:dbcode.tunnels.add)\n[新しいトンネルを追加](command:dbcode.tunnels.add)",
   "Connection ID": "接続ID",
   "Tunnel ID to connect through": "接続するトンネルID",
   "Connection Type": "接続タイプ",
@@ -170,7 +170,7 @@
   "Wrap cell text in the results.": "結果内でセルのテキストを折り返します。",
   "Export / Share": "エクスポート / 共有",
   "Import Connections": "接続のインポート",
-  "No connections created.\n[Add Connection](command:dbcode.connections.add)\n[Import Connections](command:dbcode.connections.import)\n[Explore With a Sample Database](command:dbcode.connections.sample)\n": "接続が作成されていません。",
+  "No connections created.\n[Add Connection](command:dbcode.connections.add)\n[Import Connections](command:dbcode.connections.import)\n[Explore With a Sample Database](command:dbcode.connections.sample)\n": "接続が作成されていません。\n[接続を追加](command:dbcode.connections.add)\n[接続のインポート](command:dbcode.connections.import)\n[サンプルデータベースで試す](command:dbcode.connections.sample)\n",
   " The code lense will provide inline actions for executing queries.": "Code Lens はクエリを実行するためのインライン アクションを提供します。",
   "Remove License": "ライセンスの削除",
   "Column Mapping": "列マッピング",
@@ -401,8 +401,6 @@
   "By Name": "名前で",
   "By Status": "ステータスで",
   "By Row Count": "行数で",
-  "Search": "検索",
-  "Search Data...": "データを検索...",
   "Describe Table": "テーブルの記述",
   "Refresh Data": "データの更新",
   "Cancel": "キャンセル",
@@ -480,5 +478,6 @@
   "Copy Table Name": "テーブル名をコピー",
   "Open on Map": "マップで開く",
   "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "DBCode がデータベースを見つけた `.env` ファイルの各行の上にリンクを表示し、ワンクリックで接続できるようにします。`#dbcode.discovery.enabled#` が必要です。",
-  "Show a profile of each column's values under the column names in data grids.": "データグリッドの列名の下に、各列の値のプロファイルを表示します。"
+  "Show a profile of each column's values under the column names in data grids.": "データグリッドの列名の下に、各列の値のプロファイルを表示します。",
+  "Search...": "検索..."
 }

@@ -51,7 +51,7 @@
   "Tunnels": "Tunely",
   "History": "Historie",
   "Account": "Účet",
-  "No tunnels created.\n[Add New Tunnel](command:dbcode.tunnels.add)": "Nejsou vytvořeny žádné tunely.",
+  "No tunnels created.\n[Add New Tunnel](command:dbcode.tunnels.add)": "Nejsou vytvořeny žádné tunely.\n[Přidat nový tunel](command:dbcode.tunnels.add)",
   "Connection ID": "ID připojení",
   "Tunnel ID to connect through": "ID tunelu pro průchod",
   "Connection Type": "Typ připojení",
@@ -170,7 +170,7 @@
   "Wrap cell text in the results.": "Zalomit text buněk ve výsledcích.",
   "Export / Share": "Exportovat / Sdílet",
   "Import Connections": "Importovat připojení",
-  "No connections created.\n[Add Connection](command:dbcode.connections.add)\n[Import Connections](command:dbcode.connections.import)\n[Explore With a Sample Database](command:dbcode.connections.sample)\n": "Nejsou vytvořena žádná připojení.",
+  "No connections created.\n[Add Connection](command:dbcode.connections.add)\n[Import Connections](command:dbcode.connections.import)\n[Explore With a Sample Database](command:dbcode.connections.sample)\n": "Nejsou vytvořena žádná připojení.\n[Přidat připojení](command:dbcode.connections.add)\n[Importovat připojení](command:dbcode.connections.import)\n[Prozkoumat s ukázkovou databází](command:dbcode.connections.sample)\n",
   " The code lense will provide inline actions for executing queries.": "Code lens poskytne inline akce pro spouštění dotazů.",
   "Remove License": "Odebrat licenci",
   "Column Mapping": "Mapování sloupců",
@@ -401,8 +401,6 @@
   "By Name": "Podle názvu",
   "By Status": "Podle stavu",
   "By Row Count": "Podle počtu řádků",
-  "Search": "Hledat",
-  "Search Data...": "Hledat data...",
   "Describe Table": "Popsat tabulku",
   "Refresh Data": "Aktualizovat data",
   "Cancel": "Zrušit",
@@ -480,5 +478,6 @@
   "Copy Table Name": "Kopírovat název tabulky",
   "Open on Map": "Otevřít na mapě",
   "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "Zobrazit odkaz nad každým řádkem souboru `.env`, kde DBCode našel databázi, pro připojení jedním kliknutím. Vyžaduje `#dbcode.discovery.enabled#`.",
-  "Show a profile of each column's values under the column names in data grids.": "Zobrazit v datových mřížkách pod názvy sloupců profil hodnot každého sloupce."
+  "Show a profile of each column's values under the column names in data grids.": "Zobrazit v datových mřížkách pod názvy sloupců profil hodnot každého sloupce.",
+  "Search...": "Hledat..."
 }

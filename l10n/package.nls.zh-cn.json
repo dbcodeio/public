@@ -51,7 +51,7 @@
   "Tunnels": "隧道",
   "History": "历史记录",
   "Account": "账户",
-  "No tunnels created.\n[Add New Tunnel](command:dbcode.tunnels.add)": "未创建隧道。",
+  "No tunnels created.\n[Add New Tunnel](command:dbcode.tunnels.add)": "未创建隧道。\n[添加新隧道](command:dbcode.tunnels.add)",
   "Connection ID": "连接 ID",
   "Tunnel ID to connect through": "要连接的隧道 ID",
   "Connection Type": "连接类型",
@@ -170,7 +170,7 @@
   "Wrap cell text in the results.": "在结果中换行显示单元格文本。",
   "Export / Share": "导出 / 分享",
   "Import Connections": "导入连接",
-  "No connections created.\n[Add Connection](command:dbcode.connections.add)\n[Import Connections](command:dbcode.connections.import)\n[Explore With a Sample Database](command:dbcode.connections.sample)\n": "未创建连接。",
+  "No connections created.\n[Add Connection](command:dbcode.connections.add)\n[Import Connections](command:dbcode.connections.import)\n[Explore With a Sample Database](command:dbcode.connections.sample)\n": "未创建连接。\n[添加连接](command:dbcode.connections.add)\n[导入连接](command:dbcode.connections.import)\n[使用示例数据库探索](command:dbcode.connections.sample)\n",
   " The code lense will provide inline actions for executing queries.": "代码镜头将提供执行查询的内联操作。",
   "Remove License": "移除许可证",
   "Column Mapping": "列映射",
@@ -401,8 +401,6 @@
   "By Name": "按名称",
   "By Status": "按状态",
   "By Row Count": "按行数",
-  "Search": "搜索",
-  "Search Data...": "搜索数据...",
   "Describe Table": "描述表",
   "Refresh Data": "刷新数据",
   "Cancel": "取消",
@@ -480,5 +478,6 @@
   "Copy Table Name": "复制表名",
   "Open on Map": "在地图上打开",
   "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "在 `.env` 文件中 DBCode 发现数据库的每一行上方显示一个链接，一键即可连接。需要启用 `#dbcode.discovery.enabled#`。",
-  "Show a profile of each column's values under the column names in data grids.": "在数据网格的列名下方显示每列值的概况。"
+  "Show a profile of each column's values under the column names in data grids.": "在数据网格的列名下方显示每列值的概况。",
+  "Search...": "搜索..."
 }

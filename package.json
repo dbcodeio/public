@@ -4,7 +4,7 @@
     "pricing": "Free",
     "description": "SQL & database client for Postgres, MySQL, SQL Server, SQLite, MongoDB, Oracle and 100+ more, in VS Code, Cursor and Windsurf. Query and edit data, ER diagrams, SQL notebooks. Built-in MCP and Copilot tools give your AI agent the same connections, with the permissions you set.",
     "publisher": "dbcode",
-    "version": "1.39.6",
+    "version": "1.40.0",
     "icon": "out/resources/logos/logo.png",
     "galleryBanner": {
         "color": "#e4ddff",
@@ -1253,13 +1253,13 @@
             },
             {
                 "command": "dbcode.connections.filter",
-                "title": "%Search%",
+                "title": "%Quick Open%",
                 "category": "DBCode",
                 "icon": "$(search)"
             },
             {
                 "command": "dbcode.connections.searchHere",
-                "title": "%Search%",
+                "title": "%Quick Open%",
                 "category": "DBCode",
                 "icon": "$(search)"
             },
@@ -1942,7 +1942,7 @@
             },
             {
                 "command": "dbcode.table.search",
-                "title": "%Search Data...%",
+                "title": "%Search...%",
                 "category": "DBCode",
                 "icon": "$(search)"
             },
@@ -7935,7 +7935,14 @@
                                         "hana",
                                         "dameng",
                                         "teradata",
-                                        "typedb"
+                                        "typedb",
+                                        "appwrite",
+                                        "arcgis",
+                                        "convex",
+                                        "immudb",
+                                        "pocketbase",
+                                        "posthog",
+                                        "r2sql"
                                     ]
                                 },
                                 "connectionTimeout": {
@@ -8460,6 +8467,7 @@
         "test:integration:mssql:kerberos": "tsx scripts/test-mssql-kerberos.ts",
         "test:integration:postgres:kerberos": "tsx scripts/test-postgres-kerberos.ts",
         "test:integration:mariadb:kerberos": "tsx scripts/test-mariadb-kerberos.ts",
+        "test:integration:mongodb:kerberos": "tsx scripts/test-mongodb-kerberos.ts",
         "test:integration:clickhouse:kerberos": "tsx scripts/test-clickhouse-kerberos.ts",
         "esbuild": "tsx ./scripts/build.ts",
         "prepare": "husky install",
@@ -8648,7 +8656,7 @@
         "mariadb": "^3.5.4",
         "minimatch": "10.2.5",
         "monaco-editor": "^0.52.2",
-        "mongodb": "^6.21.0",
+        "mongodb": "^7.9.1",
         "mssql": "^11.0.1",
         "mysql2": "^3.23.1",
         "neo4j-driver": "^6.0.1",

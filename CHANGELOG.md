@@ -1,5 +1,28 @@
 # CHANGELOG
 
+## 1.40.0 - 2026-12-10
+
+### Changed
+
+- Table Designer: ClickHouse Cloud, servers older than 24.8, and Lazy and Memory databases open in the Table Designer.
+- Translations: Improved Czech wording and terminology.
+- Connections: File paths can be typed or pasted into connection settings, not only browsed. #1289
+- Connections: Every connection now uses Progressive Loading. Schemas cached the old way reload on the next connect.
+- Monitor: The Long-running count ignores idle sessions.
+- Monitor: New Overview tab with live charts; Performance metrics are now real time-series charts.
+- Monitor: PostgreSQL sessions show the session blocking them.
+- Monitor: Default refresh interval is now 10 seconds.
+- Monitor: SQL Server sessions show their run time and the session blocking them.
+- Search: Search Data is now Search, with a Schema mode that finds text in the names, columns, comments and definitions of tables, views, procedures, functions and triggers.
+
+### Fixed
+
+- ClickHouse: Servers older than 21.11 show each table's columns, and Data Import creates new tables there and on ClickHouse Cloud the way the Table Designer does.
+- ClickHouse: Fixed connections through a tunnel returning an empty error. #1285
+- DB2: Fixed opening and scripting a view definition.
+- DuckLake: Fixed MySQL catalogs failing on the first statement.
+- Excel: Fixed text being lost in a column whose first cell is blank. #1288
+
 ## 1.39.6 - 2026-12-08
 
 ### Changed

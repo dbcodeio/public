@@ -51,7 +51,7 @@
   "Tunnels": "터널",
   "History": "기록",
   "Account": "계정",
-  "No tunnels created.\n[Add New Tunnel](command:dbcode.tunnels.add)": "생성된 터널이 없습니다.",
+  "No tunnels created.\n[Add New Tunnel](command:dbcode.tunnels.add)": "생성된 터널이 없습니다.\n[새 터널 추가](command:dbcode.tunnels.add)",
   "Connection ID": "연결 ID",
   "Tunnel ID to connect through": "연결할 터널 ID",
   "Connection Type": "연결 유형",
@@ -170,7 +170,7 @@
   "Wrap cell text in the results.": "결과에서 셀 텍스트 줄 바꿈",
   "Export / Share": "내보내기 / 공유",
   "Import Connections": "연결 가져오기",
-  "No connections created.\n[Add Connection](command:dbcode.connections.add)\n[Import Connections](command:dbcode.connections.import)\n[Explore With a Sample Database](command:dbcode.connections.sample)\n": "생성된 연결이 없습니다.",
+  "No connections created.\n[Add Connection](command:dbcode.connections.add)\n[Import Connections](command:dbcode.connections.import)\n[Explore With a Sample Database](command:dbcode.connections.sample)\n": "생성된 연결이 없습니다.\n[연결 추가](command:dbcode.connections.add)\n[연결 가져오기](command:dbcode.connections.import)\n[샘플 데이터베이스로 탐색](command:dbcode.connections.sample)\n",
   " The code lense will provide inline actions for executing queries.": "코드 렌즈는 쿼리 실행을 위한 인라인 작업을 제공합니다.",
   "Remove License": "라이선스 제거",
   "Column Mapping": "열 매핑",
@@ -401,8 +401,6 @@
   "By Name": "이름별",
   "By Status": "상태별",
   "By Row Count": "행 수별",
-  "Search": "검색",
-  "Search Data...": "데이터 검색...",
   "Describe Table": "테이블 설명",
   "Refresh Data": "데이터 새로 고침",
   "Cancel": "취소",
@@ -480,5 +478,6 @@
   "Copy Table Name": "테이블 이름 복사",
   "Open on Map": "지도에서 열기",
   "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "DBCode가 데이터베이스를 찾은 `.env` 파일의 각 줄 위에 링크를 표시하여 한 번의 클릭으로 연결할 수 있게 합니다. `#dbcode.discovery.enabled#`가 필요합니다.",
-  "Show a profile of each column's values under the column names in data grids.": "데이터 그리드의 열 이름 아래에 각 열 값의 프로필을 표시합니다."
+  "Show a profile of each column's values under the column names in data grids.": "데이터 그리드의 열 이름 아래에 각 열 값의 프로필을 표시합니다.",
+  "Search...": "검색..."
 }

@@ -1,16 +1,16 @@
 {
 	"bomFormat": "CycloneDX",
 	"specVersion": "1.6",
-	"serialNumber": "urn:uuid:25d46fc1-7bf2-863a-2cfd-e4c5820221ba",
+	"serialNumber": "urn:uuid:702d6228-0927-b517-2ddb-c52b7a390dad",
 	"version": 1,
 	"metadata": {
 		"component": {
 			"type": "application",
 			"name": "dbcode",
-			"version": "1.39.6",
+			"version": "1.40.0",
 			"publisher": "dbcode",
 			"description": "SQL & database client for Postgres, MySQL, SQL Server, SQLite, MongoDB, Oracle and 100+ more, in VS Code, Cursor and Windsurf. Query and edit data, ER diagrams, SQL notebooks. Built-in MCP and Copilot tools give your AI agent the same connections, with the permissions you set.",
-			"purl": "pkg:generic/dbcode@1.39.6",
+			"purl": "pkg:generic/dbcode@1.40.0",
 			"externalReferences": [
 				{
 					"type": "website",
@@ -5008,8 +5008,8 @@
 		{
 			"type": "library",
 			"name": "@mongodb-js/saslprep",
-			"version": "1.4.11",
-			"purl": "pkg:npm/%40mongodb-js%2Fsaslprep@1.4.11",
+			"version": "1.6.3",
+			"purl": "pkg:npm/%40mongodb-js%2Fsaslprep@1.6.3",
 			"licenses": [
 				{
 					"license": {
@@ -8418,8 +8418,8 @@
 		{
 			"type": "library",
 			"name": "@types/whatwg-url",
-			"version": "11.0.5",
-			"purl": "pkg:npm/%40types%2Fwhatwg-url@11.0.5",
+			"version": "13.0.0",
+			"purl": "pkg:npm/%40types%2Fwhatwg-url@13.0.0",
 			"licenses": [
 				{
 					"license": {
@@ -10341,6 +10341,26 @@
 			"name": "bson",
 			"version": "6.10.4",
 			"purl": "pkg:npm/bson@6.10.4",
+			"licenses": [
+				{
+					"license": {
+						"id": "Apache-2.0"
+					}
+				}
+			],
+			"publisher": "The MongoDB NodeJS Team",
+			"externalReferences": [
+				{
+					"type": "website",
+					"url": "mongodb/js-bson"
+				}
+			]
+		},
+		{
+			"type": "library",
+			"name": "bson",
+			"version": "7.3.4",
+			"purl": "pkg:npm/bson@7.3.4",
 			"licenses": [
 				{
 					"license": {
@@ -19508,8 +19528,8 @@
 		{
 			"type": "library",
 			"name": "mongodb",
-			"version": "6.21.0",
-			"purl": "pkg:npm/mongodb@6.21.0",
+			"version": "7.9.1",
+			"purl": "pkg:npm/mongodb@7.9.1",
 			"licenses": [
 				{
 					"license": {
@@ -19528,8 +19548,8 @@
 		{
 			"type": "library",
 			"name": "mongodb-connection-string-url",
-			"version": "3.0.2",
-			"purl": "pkg:npm/mongodb-connection-string-url@3.0.2",
+			"version": "7.0.3",
+			"purl": "pkg:npm/mongodb-connection-string-url@7.0.3",
 			"licenses": [
 				{
 					"license": {
@@ -21985,8 +22005,8 @@
 		{
 			"type": "library",
 			"name": "protobufjs",
-			"version": "7.6.5",
-			"purl": "pkg:npm/protobufjs@7.6.5",
+			"version": "7.6.6",
+			"purl": "pkg:npm/protobufjs@7.6.6",
 			"licenses": [
 				{
 					"license": {
@@ -25328,8 +25348,8 @@
 		{
 			"type": "library",
 			"name": "tr46",
-			"version": "5.1.1",
-			"purl": "pkg:npm/tr46@5.1.1",
+			"version": "6.0.0",
+			"purl": "pkg:npm/tr46@6.0.0",
 			"licenses": [
 				{
 					"license": {
@@ -26692,8 +26712,8 @@
 		{
 			"type": "library",
 			"name": "webidl-conversions",
-			"version": "7.0.0",
-			"purl": "pkg:npm/webidl-conversions@7.0.0",
+			"version": "8.0.1",
+			"purl": "pkg:npm/webidl-conversions@8.0.1",
 			"licenses": [
 				{
 					"license": {
@@ -26705,15 +26725,15 @@
 			"externalReferences": [
 				{
 					"type": "website",
-					"url": "jsdom/webidl-conversions"
+					"url": "https://github.com/jsdom/webidl-conversions"
 				}
 			]
 		},
 		{
 			"type": "library",
 			"name": "websocket-driver",
-			"version": "0.8.2",
-			"purl": "pkg:npm/websocket-driver@0.8.2",
+			"version": "0.8.3",
+			"purl": "pkg:npm/websocket-driver@0.8.3",
 			"licenses": [
 				{
 					"license": {
@@ -26752,8 +26772,8 @@
 		{
 			"type": "library",
 			"name": "whatwg-url",
-			"version": "14.2.0",
-			"purl": "pkg:npm/whatwg-url@14.2.0",
+			"version": "15.1.0",
+			"purl": "pkg:npm/whatwg-url@15.1.0",
 			"licenses": [
 				{
 					"license": {
@@ -26765,7 +26785,7 @@
 			"externalReferences": [
 				{
 					"type": "website",
-					"url": "jsdom/whatwg-url"
+					"url": "https://github.com/jsdom/whatwg-url"
 				}
 			]
 		},

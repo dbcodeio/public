@@ -51,7 +51,7 @@
   "Tunnels": "通道",
   "History": "歷史記錄",
   "Account": "帳戶",
-  "No tunnels created.\n[Add New Tunnel](command:dbcode.tunnels.add)": "尚未建立通道。[新增通道](command:dbcode.tunnels.add)",
+  "No tunnels created.\n[Add New Tunnel](command:dbcode.tunnels.add)": "尚未建立通道。[新增通道](command:dbcode.tunnels.add)\n[新增通道](command:dbcode.tunnels.add)",
   "Connection ID": "連線 ID",
   "Tunnel ID to connect through": "要使用的通道 ID",
   "Connection Type": "連線類型",
@@ -170,7 +170,7 @@
   "Wrap cell text in the results.": "在結果中換行顯示儲存格文字。",
   "Export / Share": "匯出 / 分享",
   "Import Connections": "匯入連線",
-  "No connections created.\n[Add Connection](command:dbcode.connections.add)\n[Import Connections](command:dbcode.connections.import)\n[Explore With a Sample Database](command:dbcode.connections.sample)\n": "尚未建立連線。",
+  "No connections created.\n[Add Connection](command:dbcode.connections.add)\n[Import Connections](command:dbcode.connections.import)\n[Explore With a Sample Database](command:dbcode.connections.sample)\n": "尚未建立連線。\n[新增連線](command:dbcode.connections.add)\n[匯入連線](command:dbcode.connections.import)\n[使用範例資料庫探索](command:dbcode.connections.sample)\n",
   " The code lense will provide inline actions for executing queries.": "程式碼提示將提供用於執行查詢的內嵌動作。",
   "Remove License": "移除授權",
   "Column Mapping": "欄位對應",
@@ -401,8 +401,6 @@
   "By Name": "依名稱",
   "By Status": "依狀態",
   "By Row Count": "依資料列數",
-  "Search": "搜尋",
-  "Search Data...": "搜尋資料...",
   "Describe Table": "描述資料表",
   "Refresh Data": "重新整理資料",
   "Cancel": "取消",
@@ -480,5 +478,6 @@
   "Copy Table Name": "複製資料表名稱",
   "Open on Map": "在地圖上開啟",
   "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "在 `.env` 檔案中 DBCode 找到資料庫的每一行上方顯示連結，一鍵即可連線。需要啟用 `#dbcode.discovery.enabled#`。",
-  "Show a profile of each column's values under the column names in data grids.": "在資料格線的欄名下方顯示每欄值的概況。"
+  "Show a profile of each column's values under the column names in data grids.": "在資料格線的欄名下方顯示每欄值的概況。",
+  "Search...": "搜尋..."
 }
