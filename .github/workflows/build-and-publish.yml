@@ -134,6 +134,19 @@ jobs:
           # around only long enough to move bytes to the next job in this run.
           retention-days: 1
 
+      # The npm package is cut from the same release build the vsix was packaged from.
+      - name: Package the CLI for npm
+        run: |
+          pnpm run package:cli
+          npm pack ./dist/cli
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: cli
+          path: 'dbcode-cli-*.tgz'
+          if-no-files-found: error
+          retention-days: 1
+
       - name: Stage sync payload
         # Exactly the files the sync job pushes to this repo's main, laid out to
         # match their destination paths (root, l10n/, public/). Nothing else from
@@ -165,6 +178,9 @@ jobs:
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
           name: extension
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: cli
       - name: ClamAV scan
         run: |
           sudo apt-get update -qq && sudo apt-get install -y clamav >/dev/null
@@ -175,6 +191,8 @@ jobs:
           vsix=$(find . -iname '*.vsix' | head -1)
           echo "Scanning $vsix"
           mkdir -p extracted && unzip -q "$vsix" -d extracted
+          # The npm tarball goes through the same scan.
+          mkdir -p extracted/cli && tar -xzf dbcode-cli-*.tgz -C extracted/cli
           # clamscan exits 1 on detection, 0 clean, 2 on error - any non-zero fails the job.
           clamscan -r --detect-pua=yes --heuristic-alerts=yes \
             --alert-broken=yes --alert-encrypted=yes --alert-macros=yes \
@@ -195,6 +213,9 @@ jobs:
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
           name: extension
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: cli
       - name: Windows Defender scan
         shell: pwsh
         run: |
@@ -212,6 +233,9 @@ jobs:
           $vsix = (Get-ChildItem *.vsix)[0].FullName
           Copy-Item $vsix pkg.zip
           Expand-Archive pkg.zip -DestinationPath extracted -Force
+          # The npm tarball goes through the same scan.
+          New-Item -ItemType Directory -Force extracted\cli | Out-Null
+          tar -xzf (Get-ChildItem dbcode-cli-*.tgz)[0].FullName -C extracted\cli
           & $mp -Scan -ScanType 3 -File "$PWD\extracted" -DisableRemediation 2>&1 | Out-Host
           $code = $LASTEXITCODE
           Write-Host "Defender tree scan exit code: $code (2 = threat found, 0 = clean)"
@@ -235,12 +259,17 @@ jobs:
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
           name: extension
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: cli
       - name: Attest
         # No predicate inputs: actions/attest defaults to generating SLSA build
         # provenance, same as the attest-build-provenance wrapper it replaces.
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
-          subject-path: '*.vsix'
+          subject-path: |
+            *.vsix
+            dbcode-cli-*.tgz
 
   # Syncs release content into this repo's main. Pushes over SSH with the deploy key:
   # GITHUB_TOKEN cannot push to main under the branch ruleset, the key is its only
@@ -430,6 +459,37 @@ jobs:
           # OVSX_PAT is already in the environment; ovsx reads it from there. Passing
           # -p "$OVSX_PAT" too would put the token on the process command line.
           ./.github/release-tools/node_modules/.bin/ovsx publish "$VSIX"
+
+  # Publishes the CLI to npm as @dbcode/cli, the same tarball the attest job signed.
+  # npm: trusted publishing (this workflow's OIDC identity), no token stored. The
+  # trusted publisher on npm names this environment, so only this job can publish.
+  publish-npm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm
+    permissions:
+      id-token: write
+    needs: [attest, create-release]
+    steps:
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: cli
+      - name: Check the tarball installs and runs
+        env:
+          VERSION: ${{ github.event.client_payload.version }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cli" --ignore-scripts --no-audit --no-fund ./dbcode-cli-*.tgz
+          got=$("$RUNNER_TEMP/cli/node_modules/.bin/dbcode" --version)
+          if [ "$got" != "$VERSION" ]; then
+            echo "::error::the packed CLI reports $got, expected $VERSION"
+            exit 1
+          fi
+      - name: Publish to npm
+        run: npm publish ./dbcode-cli-*.tgz --access public
 
   # Triggers the www repo workflow to update the website changelog.
   trigger-www-repo-workflow:
