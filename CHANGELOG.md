@@ -1,5 +1,33 @@
 # CHANGELOG
 
+## 1.40.1 - 2026-12-14
+
+### Changed
+
+- CLI: `dbcode mcp --yes` approves the questions opening a connection would ask on a terminal.
+- CLI: Oracle connections that use Instant Client (Thick mode) now work.
+- CLI: Install with npm and connect by URL, no editor needed.
+- Table Designer: Now available on CockroachDB, YugabyteDB, Kingbase, TiDB, PGlite and Cloudflare D1.
+- Explore: New landing page with findings, clearer charts, and measure stats beside the plot.
+- Kingbase: Foreign servers, foreign tables, Script > EXECUTE, routine parameter defaults and LISTEN/NOTIFY streaming now work.
+- Security: TiDB connections show the Security node.
+- YugabyteDB: LISTEN/NOTIFY streaming and Subscribe work when the server enables them.
+- YugabyteDB: Routine parameters show their default values.
+
+### Fixed
+
+- Explorer: Two tables whose names differ only in case, such as `teams` and `Teams` on PostgreSQL, now each show their own details.
+- Connections: Fixed pasted connection URLs keeping encoded characters in the username and password.
+- Table Designer: Creating a table whose name differs from an existing table's only in case is no longer refused as stale at Apply on PostgreSQL, CockroachDB, YugabyteDB, PGlite, KingbaseES in pg mode, ClickHouse, and MySQL or MariaDB with case-sensitive table names.
+- Explore: Fixed the table view showing nothing with no breakdown, and its totals for averages.
+- SQL Editor: Picking a KingbaseES schema named after a reserved word, such as `level`, as the editor's schema now works.
+- SQL Editor: `LISTEN` on CockroachDB, Redshift, QuestDB, RisingWave and Cube now shows the engine's own error, and Greenplum offers Subscribe.
+- Table Designer: On MySQL, MariaDB and TiDB, a column change the server refuses while a foreign key uses the column is now refused in the preview.
+- Table Designer: On MySQL and MariaDB, a foreign key that names its referenced column in another case now follows a key change on that column.
+- Table Designer: Turning a stored generated column into a plain one keeps its values on PostgreSQL 13 and later.
+- PostgreSQL: Names that are PostgreSQL reserved words, such as `array`, `only` or `do`, are now quoted.
+- TiDB: Expression index parts show their expression in the explorer instead of NULL.
+
 ## 1.40.0 - 2026-12-10
 
 ### Changed
