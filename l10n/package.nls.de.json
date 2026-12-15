@@ -479,5 +479,18 @@
   "Open on Map": "Auf Karte öffnen",
   "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "Zeigt über jeder Zeile einer `.env`-Datei, in der DBCode eine Datenbank gefunden hat, einen Link, um sich mit einem Klick zu verbinden. Erfordert `#dbcode.discovery.enabled#`.",
   "Show a profile of each column's values under the column names in data grids.": "Zeigt in Datenrastern unter den Spaltennamen ein Profil der Werte jeder Spalte an.",
-  "Search...": "Suchen..."
+  "Search...": "Suchen...",
+  "DBCode Flow": "DBCode-Flow",
+  "New Flow": "Neuer Flow",
+  "New Flow from this Table": "Neuer Flow aus dieser Tabelle",
+  "Open Flow": "Flow öffnen",
+  "Undo in the Query Builder of a Flow": "Rückgängig im Query Builder eines Flows",
+  "Redo in the Query Builder of a Flow": "Wiederholen im Query Builder eines Flows",
+  "Save the Design in the Query Builder of a Flow": "Entwurf im Query Builder eines Flows speichern",
+  "Run the Step in the Query Builder of a Flow": "Schritt im Query Builder eines Flows ausführen",
+  "Flows": "Flows",
+  "Keep a preview for every table a flow step writes.": "Eine Vorschau für jede Tabelle behalten, die ein Flow-Schritt schreibt.",
+  "Keep previews, except on connections with data masking or where the AI role may not read data.": "Vorschauen behalten, außer bei Verbindungen mit Datenmaskierung oder wenn die KI-Rolle keine Daten lesen darf.",
+  "Never keep previews.": "Nie Vorschauen behalten.",
+  "Whether a flow keeps the first 100 rows of each table a step writes, so the table can be looked at without querying it again. Previews are stored on this machine, never in the workspace.": "Legt fest, ob ein Flow die ersten 100 Zeilen jeder Tabelle behält, die ein Schritt schreibt, damit die Tabelle ohne erneute Abfrage angesehen werden kann. Vorschauen werden auf diesem Computer gespeichert, nie im Arbeitsbereich."
 }

@@ -479,5 +479,18 @@
   "Open on Map": "지도에서 열기",
   "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "DBCode가 데이터베이스를 찾은 `.env` 파일의 각 줄 위에 링크를 표시하여 한 번의 클릭으로 연결할 수 있게 합니다. `#dbcode.discovery.enabled#`가 필요합니다.",
   "Show a profile of each column's values under the column names in data grids.": "데이터 그리드의 열 이름 아래에 각 열 값의 프로필을 표시합니다.",
-  "Search...": "검색..."
+  "Search...": "검색...",
+  "DBCode Flow": "DBCode 플로우",
+  "New Flow": "새 플로우",
+  "New Flow from this Table": "이 테이블에서 새 플로우",
+  "Open Flow": "플로우 열기",
+  "Undo in the Query Builder of a Flow": "플로우의 Query Builder에서 실행 취소",
+  "Redo in the Query Builder of a Flow": "플로우의 Query Builder에서 다시 실행",
+  "Save the Design in the Query Builder of a Flow": "플로우의 Query Builder에서 디자인 저장",
+  "Run the Step in the Query Builder of a Flow": "플로우의 Query Builder에서 단계 실행",
+  "Flows": "플로우",
+  "Keep a preview for every table a flow step writes.": "플로우 단계가 쓰는 모든 테이블의 미리 보기를 유지합니다.",
+  "Keep previews, except on connections with data masking or where the AI role may not read data.": "미리 보기를 유지합니다. 단, 데이터 마스킹이 있는 연결이나 AI 역할이 데이터를 읽을 수 없는 연결은 제외합니다.",
+  "Never keep previews.": "미리 보기를 유지하지 않습니다.",
+  "Whether a flow keeps the first 100 rows of each table a step writes, so the table can be looked at without querying it again. Previews are stored on this machine, never in the workspace.": "단계가 쓰는 각 테이블의 처음 100개 행을 플로우에서 유지하여 다시 쿼리하지 않고도 테이블을 볼 수 있게 할지 여부입니다. 미리 보기는 작업 영역이 아닌 이 컴퓨터에 저장됩니다."
 }

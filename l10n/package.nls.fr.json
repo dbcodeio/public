@@ -479,5 +479,18 @@
   "Open on Map": "Ouvrir sur la carte",
   "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "Afficher un lien au-dessus de chaque ligne d'un fichier `.env` où DBCode a trouvé une base de données, pour s'y connecter en un clic. Nécessite `#dbcode.discovery.enabled#`.",
   "Show a profile of each column's values under the column names in data grids.": "Afficher un profil des valeurs de chaque colonne sous les noms de colonnes dans les grilles de données.",
-  "Search...": "Rechercher..."
+  "Search...": "Rechercher...",
+  "DBCode Flow": "Flux DBCode",
+  "New Flow": "Nouveau flux",
+  "New Flow from this Table": "Nouveau flux à partir de cette table",
+  "Open Flow": "Ouvrir le flux",
+  "Undo in the Query Builder of a Flow": "Annuler dans le Query Builder d'un flux",
+  "Redo in the Query Builder of a Flow": "Rétablir dans le Query Builder d'un flux",
+  "Save the Design in the Query Builder of a Flow": "Enregistrer la conception dans le Query Builder d'un flux",
+  "Run the Step in the Query Builder of a Flow": "Exécuter l'étape dans le Query Builder d'un flux",
+  "Flows": "Flux",
+  "Keep a preview for every table a flow step writes.": "Conserver un aperçu de chaque table écrite par une étape de flux.",
+  "Keep previews, except on connections with data masking or where the AI role may not read data.": "Conserver les aperçus, sauf sur les connexions avec masquage des données ou où le rôle IA ne peut pas lire les données.",
+  "Never keep previews.": "Ne jamais conserver d'aperçus.",
+  "Whether a flow keeps the first 100 rows of each table a step writes, so the table can be looked at without querying it again. Previews are stored on this machine, never in the workspace.": "Indique si un flux conserve les 100 premières lignes de chaque table écrite par une étape, pour pouvoir consulter la table sans l'interroger à nouveau. Les aperçus sont stockés sur cette machine, jamais dans l'espace de travail."
 }

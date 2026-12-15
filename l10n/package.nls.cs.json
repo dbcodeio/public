@@ -479,5 +479,18 @@
   "Open on Map": "Otevřít na mapě",
   "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "Zobrazit odkaz nad každým řádkem souboru `.env`, kde DBCode našel databázi, pro připojení jedním kliknutím. Vyžaduje `#dbcode.discovery.enabled#`.",
   "Show a profile of each column's values under the column names in data grids.": "Zobrazit v datových mřížkách pod názvy sloupců profil hodnot každého sloupce.",
-  "Search...": "Hledat..."
+  "Search...": "Hledat...",
+  "DBCode Flow": "Tok DBCode",
+  "New Flow": "Nový tok",
+  "New Flow from this Table": "Nový tok z této tabulky",
+  "Open Flow": "Otevřít tok",
+  "Undo in the Query Builder of a Flow": "Zpět v nástroji Query Builder toku",
+  "Redo in the Query Builder of a Flow": "Znovu provést v nástroji Query Builder toku",
+  "Save the Design in the Query Builder of a Flow": "Uložit návrh v nástroji Query Builder toku",
+  "Run the Step in the Query Builder of a Flow": "Spustit krok v nástroji Query Builder toku",
+  "Flows": "Toky",
+  "Keep a preview for every table a flow step writes.": "Uchovávat náhled každé tabulky, do které zapisuje krok toku.",
+  "Keep previews, except on connections with data masking or where the AI role may not read data.": "Uchovávat náhledy, kromě připojení s maskováním dat nebo tam, kde role AI nesmí číst data.",
+  "Never keep previews.": "Nikdy neuchovávat náhledy.",
+  "Whether a flow keeps the first 100 rows of each table a step writes, so the table can be looked at without querying it again. Previews are stored on this machine, never in the workspace.": "Zda tok uchovává prvních 100 řádků každé tabulky, do které krok zapisuje, aby bylo možné tabulku zobrazit bez opětovného dotazu. Náhledy se ukládají na tomto počítači, nikdy v pracovním prostoru."
 }

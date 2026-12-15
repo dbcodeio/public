@@ -479,5 +479,18 @@
   "Open on Map": "Haritada aç",
   "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "DBCode'un veritabanı bulduğu `.env` dosyasındaki her satırın üstünde, tek tıkla bağlanmak için bir bağlantı gösterir. `#dbcode.discovery.enabled#` gerektirir.",
   "Show a profile of each column's values under the column names in data grids.": "Veri kılavuzlarında sütun adlarının altında her sütunun değerlerinin profilini gösterir.",
-  "Search...": "Ara..."
+  "Search...": "Ara...",
+  "DBCode Flow": "DBCode Akışı",
+  "New Flow": "Yeni Akış",
+  "New Flow from this Table": "Bu Tablodan Yeni Akış",
+  "Open Flow": "Akışı Aç",
+  "Undo in the Query Builder of a Flow": "Bir Akışın Query Builder'ında Geri Al",
+  "Redo in the Query Builder of a Flow": "Bir Akışın Query Builder'ında Yinele",
+  "Save the Design in the Query Builder of a Flow": "Bir Akışın Query Builder'ında Tasarımı Kaydet",
+  "Run the Step in the Query Builder of a Flow": "Bir Akışın Query Builder'ında Adımı Çalıştır",
+  "Flows": "Akışlar",
+  "Keep a preview for every table a flow step writes.": "Bir akış adımının yazdığı her tablo için önizleme sakla.",
+  "Keep previews, except on connections with data masking or where the AI role may not read data.": "Önizlemeleri sakla; veri maskeleme olan veya yapay zeka rolünün veri okuyamadığı bağlantılar hariç.",
+  "Never keep previews.": "Önizlemeleri asla saklama.",
+  "Whether a flow keeps the first 100 rows of each table a step writes, so the table can be looked at without querying it again. Previews are stored on this machine, never in the workspace.": "Bir akışın, bir adımın yazdığı her tablonun ilk 100 satırını saklayıp saklamayacağı; böylece tablo yeniden sorgulanmadan görüntülenebilir. Önizlemeler çalışma alanında değil, bu makinede depolanır."
 }

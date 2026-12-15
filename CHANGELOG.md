@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## 1.40.3 - 2026-12-15
+
+## 1.40.2 - 2026-12-15
+
+### Changed
+
+- Flows (preview): Chain SQL scripts, Query Builder designs and commands into a flow that runs step by step on your connections.
+- Editor: Go to Definition on a CTE name or table alias jumps to where the statement declares it.
+
+### Fixed
+
+- Connections: Fixed missing icons on some favorites.
+- Editor: Fixed slow completion and diagnostics on MySQL and MariaDB statements with many CTEs.
+- Connections: Fixed turning off Prefetch Details not taking effect until the schema cache was rebuilt.
+- Connections: Fixed SSH config hosts with several names on one Host line missing from the tunnel list. #1297
+- PostgreSQL: Fixed TBase schemas failing to load with "column s.synobjschema does not exist". #1299
+
 ## 1.40.1 - 2026-12-14
 
 ### Changed

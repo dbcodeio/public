@@ -479,5 +479,18 @@
   "Open on Map": "在地圖上開啟",
   "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "在 `.env` 檔案中 DBCode 找到資料庫的每一行上方顯示連結，一鍵即可連線。需要啟用 `#dbcode.discovery.enabled#`。",
   "Show a profile of each column's values under the column names in data grids.": "在資料格線的欄名下方顯示每欄值的概況。",
-  "Search...": "搜尋..."
+  "Search...": "搜尋...",
+  "DBCode Flow": "DBCode 流程",
+  "New Flow": "新增流程",
+  "New Flow from this Table": "從此資料表新增流程",
+  "Open Flow": "開啟流程",
+  "Undo in the Query Builder of a Flow": "在流程的 Query Builder 中復原",
+  "Redo in the Query Builder of a Flow": "在流程的 Query Builder 中取消復原",
+  "Save the Design in the Query Builder of a Flow": "在流程的 Query Builder 中儲存設計",
+  "Run the Step in the Query Builder of a Flow": "在流程的 Query Builder 中執行步驟",
+  "Flows": "流程",
+  "Keep a preview for every table a flow step writes.": "為流程步驟寫入的每個資料表保留預覽。",
+  "Keep previews, except on connections with data masking or where the AI role may not read data.": "保留預覽，但啟用資料遮罩或 AI 角色無法讀取資料的連線除外。",
+  "Never keep previews.": "永不保留預覽。",
+  "Whether a flow keeps the first 100 rows of each table a step writes, so the table can be looked at without querying it again. Previews are stored on this machine, never in the workspace.": "流程是否保留步驟寫入的每個資料表的前 100 列，以便無須再次查詢即可檢視該資料表。預覽會儲存在此電腦上，絕不會儲存在工作區中。"
 }

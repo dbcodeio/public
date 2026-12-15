@@ -479,5 +479,18 @@
   "Open on Map": "マップで開く",
   "Show a link above each line of a `.env` file where DBCode found a database, to connect to it in one click. Needs `#dbcode.discovery.enabled#`.": "DBCode がデータベースを見つけた `.env` ファイルの各行の上にリンクを表示し、ワンクリックで接続できるようにします。`#dbcode.discovery.enabled#` が必要です。",
   "Show a profile of each column's values under the column names in data grids.": "データグリッドの列名の下に、各列の値のプロファイルを表示します。",
-  "Search...": "検索..."
+  "Search...": "検索...",
+  "DBCode Flow": "DBCode フロー",
+  "New Flow": "新しいフロー",
+  "New Flow from this Table": "このテーブルから新しいフロー",
+  "Open Flow": "フローを開く",
+  "Undo in the Query Builder of a Flow": "フローの Query Builder で元に戻す",
+  "Redo in the Query Builder of a Flow": "フローの Query Builder でやり直す",
+  "Save the Design in the Query Builder of a Flow": "フローの Query Builder でデザインを保存",
+  "Run the Step in the Query Builder of a Flow": "フローの Query Builder でステップを実行",
+  "Flows": "フロー",
+  "Keep a preview for every table a flow step writes.": "フローのステップが書き込むすべてのテーブルのプレビューを保持します。",
+  "Keep previews, except on connections with data masking or where the AI role may not read data.": "プレビューを保持します。ただし、データ マスキングが有効な接続、または AI ロールがデータを読み取れない接続は除きます。",
+  "Never keep previews.": "プレビューを保持しません。",
+  "Whether a flow keeps the first 100 rows of each table a step writes, so the table can be looked at without querying it again. Previews are stored on this machine, never in the workspace.": "ステップが書き込む各テーブルの最初の 100 行をフローで保持し、再度クエリを実行せずにテーブルを確認できるようにするかどうか。プレビューはこのマシンに保存され、ワークスペースには保存されません。"
 }
