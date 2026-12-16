@@ -2,8 +2,6 @@
 
 ## 1.40.3 - 2026-12-15
 
-## 1.40.2 - 2026-12-15
-
 ### Changed
 
 - Flows (preview): Chain SQL scripts, Query Builder designs and commands into a flow that runs step by step on your connections.
