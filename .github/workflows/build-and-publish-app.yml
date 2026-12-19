@@ -109,6 +109,11 @@ jobs:
     permissions:
       contents: read
     needs: [build]
+    # The build's files are unpacked in a folder of their own, so nothing in them can
+    # replace the signing script, which is checked out beside it.
+    defaults:
+      run:
+        working-directory: app
     steps:
       # Only the signing script and the entitlements it applies, at the same commit.
       - name: Checkout the signing script
@@ -119,10 +124,12 @@ jobs:
           ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
           persist-credentials: false
           sparse-checkout: app/desktop/signing
+          path: source
 
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
           name: app-unsigned
+          path: app
 
       - run: tar -xf DBCode.app.tar
 
@@ -137,7 +144,7 @@ jobs:
           security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
           security set-keychain-settings -lut 21600 "$KEYCHAIN"
           security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
-          security import "$RUNNER_TEMP/certificate.p12" -P "$CERTIFICATE_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+          security import "$RUNNER_TEMP/certificate.p12" -P "$CERTIFICATE_PASSWORD" -T /usr/bin/codesign -t cert -f pkcs12 -k "$KEYCHAIN"
           security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
           security list-keychains -d user -s "$KEYCHAIN"
           rm "$RUNNER_TEMP/certificate.p12"
@@ -145,7 +152,7 @@ jobs:
       # "Developer ID Application" matches the one such certificate in the keychain,
       # so no name is written here.
       - name: Sign the app
-        run: bash app/desktop/signing/sign.sh DBCode.app "Developer ID Application"
+        run: bash "$GITHUB_WORKSPACE/source/app/desktop/signing/sign.sh" DBCode.app "Developer ID Application"
 
       - name: Notarize the app, then make and notarize the disk image
         env:
@@ -197,9 +204,9 @@ jobs:
         with:
           name: app
           path: |
-            DBCode-*.dmg
-            DBCode-*.app.tar.gz
-            notes.md
+            app/DBCode-*.dmg
+            app/DBCode-*.app.tar.gz
+            app/notes.md
           if-no-files-found: error
           retention-days: 1
 
