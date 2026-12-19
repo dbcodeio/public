@@ -240,13 +240,16 @@ jobs:
             DBCode-*.dmg
             DBCode-*.app.tar.gz
 
-  # Uploads the two files, then names this version the newest in latest.json, which is
-  # what installed apps read. The update key signs the archive they download.
+  # Puts the two files on a GitHub release, then names this version the newest in
+  # latest.json, which is what installed apps read. latest.json holds the address of
+  # each file, so the files can move later without a new app. The update key signs the
+  # archive the apps download.
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: app-publish
-    permissions: {}
+    permissions:
+      contents: write # the release and its files
     needs: [build, attest]
     env:
       VERSION: ${{ needs.build.outputs.version }}
@@ -281,28 +284,44 @@ jobs:
           ./.github/release-tools/node_modules/.bin/tauri signer sign \
             --app-version "$VERSION" "app/DBCode-${VERSION}-arm64.app.tar.gz"
 
+      # The trial has a release of its own, marked as a pre-release, so it never adds
+      # files to a release of the extension. In build-and-publish.yml the files go on
+      # that version's release.
+      - name: Put the files on a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          TAG="app-trial-${VERSION}"
+          if ! gh release view "$TAG" --repo "$REPO" &>/dev/null; then
+            gh release create "$TAG" --repo "$REPO" --prerelease \
+              --title "Desktop app ${VERSION} (trial)" --notes "A trial build of the desktop app."
+          fi
+          gh release upload "$TAG" --repo "$REPO" --clobber \
+            "app/DBCode-${VERSION}-arm64.app.tar.gz" "app/DBCode-${VERSION}-arm64.dmg"
+
       # latest.json goes last: an app that reads it must find the files already there.
-      # Its download address is the website's, which counts the download and passes on
-      # to the file.
-      - name: Upload, then name this version the newest
+      # `url` and `signature` are what the updater reads; `installer` is the address the
+      # website sends a new download to.
+      - name: Name this version the newest
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           AWS_REGION: auto
           R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          BUCKET=s3://dbcode-app-builds
+          FILES="https://github.com/${REPO}/releases/download/app-trial-${VERSION}"
           ARCHIVE="DBCode-${VERSION}-arm64.app.tar.gz"
-          DMG="DBCode-${VERSION}-arm64.dmg"
-          aws s3 cp "app/$ARCHIVE" "$BUCKET/$VERSION/$ARCHIVE" --endpoint-url "$R2_ENDPOINT" --content-type application/gzip
-          aws s3 cp "app/$DMG" "$BUCKET/$VERSION/$DMG" --endpoint-url "$R2_ENDPOINT" --content-type application/x-apple-diskimage
           jq -n \
             --arg version "$VERSION" \
             --rawfile notes app/notes.md \
             --rawfile signature "app/$ARCHIVE.sig" \
-            --arg url "https://dbcode.io/download/darwin-aarch64/$VERSION" \
-            '{version: $version, notes: $notes, pub_date: (now | todate), platforms: {"darwin-aarch64": {signature: ($signature | rtrimstr("\n")), url: $url}}}' \
+            --arg url "$FILES/$ARCHIVE" \
+            --arg installer "$FILES/DBCode-${VERSION}-arm64.dmg" \
+            '{version: $version, notes: $notes, pub_date: (now | todate), platforms: {"darwin-aarch64": {signature: ($signature | rtrimstr("\n")), url: $url, installer: $installer}}}' \
             > latest.json
           cat latest.json
-          aws s3 cp latest.json "$BUCKET/latest.json" --endpoint-url "$R2_ENDPOINT" --content-type application/json
+          aws s3 cp latest.json s3://app-feed/latest.json --endpoint-url "$R2_ENDPOINT" --content-type application/json
