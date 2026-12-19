@@ -4,6 +4,7 @@
 	"description": "Publishing tools, pinned by the lockfile. Not at the repo root: the extension's package.json is synced there.",
 	"packageManager": "pnpm@11.25.0",
 	"devDependencies": {
+		"@tauri-apps/cli": "2.13.0",
 		"@vscode/vsce": "3.9.2",
 		"ovsx": "1.0.2"
 	}
