@@ -357,6 +357,8 @@ jobs:
 
   # The same ClamAV gate the extension passes, on the files inside the signed Mac app
   # and the AppImage, and on the Windows installer, which ClamAV unpacks itself.
+  # One signature is ignored, by name: PUA.Win.Packer.Pseudosigner-96 matches the
+  # stock node.exe from nodejs.org, which the app's engine is built from.
   scan-clamav:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -372,6 +374,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y clamav >/dev/null
           sudo systemctl stop clamav-freshclam || true
           sudo freshclam
+          echo 'PUA.Win.Packer.Pseudosigner-96' | sudo tee /var/lib/clamav/local.ign2 >/dev/null
           mkdir extracted && tar -xzf DBCode-*.app.tar.gz -C extracted
           cp DBCode-*-setup.exe extracted/
           APPIMAGE=$(ls DBCode-*.AppImage)
