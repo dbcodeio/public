@@ -1,10 +1,11 @@
 name: Build and publish the app (trial)
 
-# Builds, signs, scans, attests and publishes the DBCode desktop app (Apple Silicon)
-# from private source at an exact commit. It also packages the app for Windows and
-# Linux, as files of the run to test from: those are not signed or published yet. A trial, started by hand: once it runs
-# clean these jobs move into build-and-publish.yml as a path of their own beside the
-# extension's, and this file goes.
+# Builds, scans, attests and publishes the DBCode desktop app from private source at
+# an exact commit: for macOS (Apple Silicon), signed and notarized, for Windows (x64,
+# an installer) and for Linux (x64, an AppImage). The Windows installer carries no
+# code signature yet. A trial, started by hand: once it runs clean these jobs move
+# into build-and-publish.yml as a path of their own beside the extension's, and this
+# file goes.
 #
 # The build job runs the source's whole dependency tree and holds no signing or
 # publishing credential. Signing happens in a fresh job that runs Apple's tools and
@@ -149,8 +150,8 @@ jobs:
           retention-days: 1
 
   # The Windows installer and the Linux AppImage, each made on its own system from the
-  # code built above. Nothing of the source's install scripts runs here. Unsigned, and
-  # kept as files of the run for a few days, to test from.
+  # code built above. Nothing of the source's install scripts runs here, and no
+  # credential is held.
   package:
     name: package (${{ matrix.name }})
     runs-on: ${{ matrix.os }}
@@ -235,12 +236,12 @@ jobs:
 
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: app-${{ matrix.name }}
+          name: release-${{ matrix.name }}
           path: |
             app/desktop/package/DBCode-*-setup.exe
             app/desktop/package/DBCode-*.AppImage
           if-no-files-found: error
-          retention-days: 3
+          retention-days: 1
 
   # Signs with the Developer ID certificate, has Apple notarize the app and its disk
   # image, and makes the archive that installed apps update from.
@@ -346,7 +347,7 @@ jobs:
 
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: app
+          name: release-mac
           path: |
             app/DBCode-*.dmg
             app/DBCode-*.app.tar.gz
@@ -354,22 +355,28 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  # The same ClamAV gate the extension passes, on the files inside the signed app.
+  # The same ClamAV gate the extension passes, on the files inside the signed Mac app
+  # and the AppImage, and on the Windows installer, which ClamAV unpacks itself.
   scan-clamav:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions: {}
-    needs: [sign]
+    needs: [sign, package]
     steps:
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
-          name: app
+          pattern: release-*
+          merge-multiple: true
       - name: ClamAV scan
         run: |
           sudo apt-get update -qq && sudo apt-get install -y clamav >/dev/null
           sudo systemctl stop clamav-freshclam || true
           sudo freshclam
           mkdir extracted && tar -xzf DBCode-*.app.tar.gz -C extracted
+          cp DBCode-*-setup.exe extracted/
+          APPIMAGE=$(ls DBCode-*.AppImage)
+          chmod +x "$APPIMAGE"
+          (cd extracted && "../$APPIMAGE" --appimage-extract >/dev/null)
           clamscan -r --detect-pua=yes --heuristic-alerts=yes \
             --alert-broken=yes --alert-encrypted=yes --alert-macros=yes \
             --scan-pe=yes --scan-html=yes --scan-archive=yes --bytecode=yes \
@@ -383,24 +390,28 @@ jobs:
     permissions:
       id-token: write
       attestations: write
-    needs: [sign, scan-clamav]
+    needs: [sign, package, scan-clamav]
     steps:
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
-          name: app
+          pattern: release-*
+          merge-multiple: true
       - name: Attest
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: |
             DBCode-*.dmg
             DBCode-*.app.tar.gz
+            DBCode-*-setup.exe
+            DBCode-*.AppImage
 
-  # Signs the archive installed apps download, with the update key, and writes
-  # latest.json: what an installed app reads to learn of a new version. `url` and
+  # Signs the file installed apps download on each system, with the update key, and
+  # writes latest.json: what an installed app reads to learn of a new version. `url` and
   # `signature` are what the updater reads. `url` is the website's address, which counts
   # the download and passes on to `archive`; a new download from the website is passed
-  # on to `installer`. So latest.json holds the address of each file, and the files can
-  # move later without a new app.
+  # on to `installer`. On macOS those are the archive of the app and its disk image; on
+  # Windows and Linux one file is both, the installer and the AppImage. So latest.json
+  # holds the address of each file, and the files can move later without a new app.
   sign-update:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -426,33 +437,44 @@ jobs:
           node-version: '22.12'
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
-          name: app
+          pattern: release-*
+          merge-multiple: true
           path: app
       - run: pnpm install --frozen-lockfile
         working-directory: .github/release-tools
 
-      # Writes the signature beside the archive, as <archive>.sig. The key and its
-      # password are read from the environment, never from the command line.
-      - name: Sign the update
+      # Writes the signature beside each file, as <file>.sig. The key and its password
+      # are read from the environment, never from the command line.
+      - name: Sign the updates
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.APP_UPDATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.APP_UPDATE_KEY_PASSWORD }}
         run: |
-          ./.github/release-tools/node_modules/.bin/tauri signer sign \
-            --app-version "$VERSION" "app/DBCode-${VERSION}-arm64.app.tar.gz"
+          set -euo pipefail
+          for file in "DBCode-${VERSION}-arm64.app.tar.gz" "DBCode-${VERSION}-x64-setup.exe" "DBCode-${VERSION}-x86_64.AppImage"; do
+            ./.github/release-tools/node_modules/.bin/tauri signer sign --app-version "$VERSION" "app/$file"
+          done
 
+      # One entry a system, named as the updater names it: what it downloads, the
+      # signature of that file, and what a new download from the website gets.
       - name: Write latest.json
         run: |
           set -euo pipefail
-          ARCHIVE="DBCode-${VERSION}-arm64.app.tar.gz"
+          entry() {
+            jq -n \
+              --rawfile signature "app/$2.sig" \
+              --arg url "https://dbcode.io/download/$1/$VERSION" \
+              --arg archive "$FILES/$2" \
+              --arg installer "$FILES/$3" \
+              '{signature: ($signature | rtrimstr("\n")), url: $url, archive: $archive, installer: $installer}'
+          }
           jq -n \
             --arg version "$VERSION" \
             --rawfile notes app/notes.md \
-            --rawfile signature "app/$ARCHIVE.sig" \
-            --arg url "https://dbcode.io/download/darwin-aarch64/$VERSION" \
-            --arg archive "$FILES/$ARCHIVE" \
-            --arg installer "$FILES/DBCode-${VERSION}-arm64.dmg" \
-            '{version: $version, notes: $notes, pub_date: (now | todate), platforms: {"darwin-aarch64": {signature: ($signature | rtrimstr("\n")), url: $url, archive: $archive, installer: $installer}}}' \
+            --argjson mac "$(entry darwin-aarch64 "DBCode-${VERSION}-arm64.app.tar.gz" "DBCode-${VERSION}-arm64.dmg")" \
+            --argjson windows "$(entry windows-x86_64 "DBCode-${VERSION}-x64-setup.exe" "DBCode-${VERSION}-x64-setup.exe")" \
+            --argjson linux "$(entry linux-x86_64 "DBCode-${VERSION}-x86_64.AppImage" "DBCode-${VERSION}-x86_64.AppImage")" \
+            '{version: $version, notes: $notes, pub_date: (now | todate), platforms: {"darwin-aarch64": $mac, "windows-x86_64": $windows, "linux-x86_64": $linux}}' \
             > latest.json
           cat latest.json
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -462,7 +484,8 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  # Puts the three files on a GitHub release. Runs gh and nothing else: no checkout and
+  # Puts the files on a GitHub release: the Mac disk image and update archive, the
+  # Windows installer, the AppImage and latest.json. Runs gh and nothing else: no checkout and
   # nothing installed. The trial has a release of its own, marked as a pre-release, so
   # it never adds files to a release of the extension. In build-and-publish.yml the
   # files go on that version's release, and the website's workflow, started after it,
@@ -479,7 +502,8 @@ jobs:
     steps:
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
-          name: app
+          pattern: release-*
+          merge-multiple: true
           path: app
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
@@ -494,4 +518,5 @@ jobs:
         run: |
           gh release create "$TAG" --repo "$REPO" --prerelease \
             --title "Desktop app ${VERSION} (trial)" --notes "A trial build of the desktop app." \
-            "app/DBCode-${VERSION}-arm64.app.tar.gz" "app/DBCode-${VERSION}-arm64.dmg" app/latest.json
+            "app/DBCode-${VERSION}-arm64.app.tar.gz" "app/DBCode-${VERSION}-arm64.dmg" \
+            "app/DBCode-${VERSION}-x64-setup.exe" "app/DBCode-${VERSION}-x86_64.AppImage" app/latest.json
