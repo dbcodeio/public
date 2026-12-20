@@ -767,12 +767,16 @@ jobs:
               --repo "$REPO" --clobber
             exit 0
           fi
+          # The notes are this version's section of the changelog, then a link to all of it.
+          awk -v heading="## ${VERSION} " 'index($0, heading) == 1 { on = 1; next } on && /^## / { exit } on' \
+            sync-payload/CHANGELOG.md > notes.md
+          echo "See the [CHANGELOG](https://github.com/dbcodeio/public/blob/main/CHANGELOG.md) for every release." >> notes.md
           # SBOM rides along so every released version has an immutable one that
           # procurement can fetch without asking us.
           gh release create "v${VERSION}" "${FILES[@]}" \
             --repo "$REPO" \
             --title "v${VERSION}" \
-            --notes "See [CHANGELOG](https://github.com/dbcodeio/public/blob/main/CHANGELOG.md) for details." \
+            --notes-file notes.md \
             --target "$SHA" \
             --latest
 
