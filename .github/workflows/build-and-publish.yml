@@ -1,9 +1,17 @@
 name: Build and publish
 
 # Builds, scans, attests and publishes DBCode from private source at an exact
-# commit. The source is checked out with a read-only deploy key and discarded with
+# commit: the extension, the CLI and the desktop app, which always release together.
+# The source is checked out with a read-only deploy key and discarded with
 # the runner. Release-readiness checks belong to the private release workflow; this
 # builds the commit it is handed.
+#
+# The desktop app is packaged for macOS (Apple Silicon), signed and notarized, for
+# Windows (x64, an installer) and for Linux (x64, an AppImage), from the same build
+# the extension is packaged from. The Windows installer carries no code signature
+# yet. A job that runs the source's dependency tree holds no signing or publishing
+# credential: signing happens in a fresh job that runs Apple's tools and one script
+# from the source, and nothing it installs.
 #
 # actions/attest (provenance mode) signs only this repo's OIDC claims, so the source
 # commit never reaches the attestation directly. "Stamp build provenance" writes it into
@@ -16,6 +24,14 @@ name: Build and publish
 on:
   repository_dispatch:
     types: [release]
+  # A rehearsal, started by hand: builds, packages, signs, scans and attests the given
+  # commit of the source as a release would, and publishes nothing. For trying a change
+  # to this file or to the app's packaging without a release.
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Commit of the source to rehearse a release of (40 hex characters)
+        required: true
 
 concurrency:
   # Keyed on the workflow, not the version: two releases must queue behind each
@@ -23,6 +39,9 @@ concurrency:
   # sync-content jobs push to main at once.
   group: publish
   cancel-in-progress: false
+
+env:
+  SHA: ${{ github.event.client_payload.sha || inputs.sha }}
 
 jobs:
   build:
@@ -32,10 +51,10 @@ jobs:
       contents: read
     env:
       HUSKY: '0'
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
-      - name: Validate dispatch payload
-        env:
-          SHA: ${{ github.event.client_payload.sha }}
+      - name: Validate the commit
         run: |
           if [[ ! "$SHA" =~ ^[0-9a-fA-F]{40}$ ]]; then
             echo "::error::Rejected commit sha (must be exactly 40 hex characters): $SHA"
@@ -43,9 +62,9 @@ jobs:
           fi
 
       - name: Record what this run is building
+        if: github.event_name == 'repository_dispatch'
         env:
           VERSION: ${{ github.event.client_payload.version }}
-          SHA: ${{ github.event.client_payload.sha }}
           ACTOR: ${{ github.event.client_payload.actor }}
         run: |
           {
@@ -59,7 +78,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: dbcodeio/vscode-private
-          ref: ${{ github.event.client_payload.sha }}
+          ref: ${{ env.SHA }}
           ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
           persist-credentials: false
           fetch-tags: true
@@ -67,9 +86,10 @@ jobs:
       - name: Verify the dispatched commit matches the release tag and version
         # repository_dispatch accepts any sha, unlike the old push: tags: v* trigger
         # that only let a tagged commit ship. This restores that guarantee. Local-only:
-        # fetch-tags pulled the tags while the deploy key was still live.
+        # fetch-tags pulled the tags while the deploy key was still live. A rehearsal
+        # publishes nothing, so it takes any commit.
+        if: github.event_name == 'repository_dispatch'
         env:
-          SHA: ${{ github.event.client_payload.sha }}
           VERSION: ${{ github.event.client_payload.version }}
         run: |
           set -euo pipefail
@@ -90,10 +110,13 @@ jobs:
           fi
           echo "Verified: v${VERSION} == $SHA, package.json version == $VERSION"
 
+      - name: Read the version
+        id: version
+        run: echo "version=$(jq -r .version package.json)" >> "$GITHUB_OUTPUT"
+
       - name: Stamp build provenance
         env:
-          SHA: ${{ github.event.client_payload.sha }}
-          VERSION: ${{ github.event.client_payload.version }}
+          VERSION: ${{ steps.version.outputs.version }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           jq -n \
@@ -134,6 +157,28 @@ jobs:
           # around only long enough to move bytes to the next job in this run.
           retention-days: 1
 
+      # The desktop app is packaged from the build the vsix was packaged from: the
+      # same files on all three systems. A tar, so file modes and links survive the
+      # artifact. Its notes are this version's section of the changelog.
+      - name: Stage the app's code and its release notes
+        run: |
+          tar -cf out.tar out
+          pnpm exec tsx scripts/app-release-notes.ts > notes.md
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: app-out
+          path: out.tar
+          if-no-files-found: error
+          retention-days: 1
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: app-notes
+          path: notes.md
+          if-no-files-found: error
+          retention-days: 1
+
       # The npm package is cut from the same release build the vsix was packaged from.
       - name: Package the CLI for npm
         run: |
@@ -162,6 +207,226 @@ jobs:
         with:
           name: sync-payload
           path: sync-payload
+          if-no-files-found: error
+          retention-days: 1
+
+  # The desktop app's package for each system, made on that system from the code built
+  # above: DBCode.app, the Windows installer and the Linux AppImage. Nothing of the
+  # source's install scripts runs here, and no credential is held.
+  package:
+    name: package (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    needs: [build]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: mac
+            os: macos-latest
+            artifact: app-unsigned
+          - name: windows
+            os: windows-latest
+            artifact: release-windows
+          # The oldest Ubuntu GitHub runs: an AppImage runs on systems as new as the one
+          # it was made on, or newer.
+          - name: linux
+            os: ubuntu-22.04
+            artifact: release-linux
+    env:
+      HUSKY: '0'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout private source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: dbcodeio/vscode-private
+          ref: ${{ env.SHA }}
+          ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          persist-credentials: false
+
+      # version read from the checked-out package.json's `packageManager` field
+      - uses: pnpm/setup@703c52620218391530e48b9e8870d5c0082e1b9b # v2.1.0
+        with:
+          install: 'false'
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '22.12'
+          cache: 'pnpm'
+
+      # The packaging needs its tools only (tsx, Tauri's command line), none of which
+      # builds anything on install.
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: app-out
+
+      - run: tar -xf out.tar && rm out.tar
+
+      - name: Install the webview's libraries
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev libxdo-dev
+
+      # Makes app/desktop/package/DBCode.app (signed ad hoc: the sign job signs it
+      # again), DBCode-<version>-x64-setup.exe or DBCode-<version>-x86_64.AppImage.
+      - name: Package
+        run: pnpm run app:package --skip-build
+
+      # The package is installed (Windows) or unpacked (Linux) as a person's computer
+      # would, and its engine run from where it lands: it starts, and its files are
+      # where it looks for them.
+      - name: Check the package
+        run: |
+          set -euo pipefail
+          cd app/desktop/package
+          if [ "$RUNNER_OS" = Windows ]; then
+            powershell -NoProfile -Command "Start-Process -Wait -FilePath (Get-Item 'DBCode-*-setup.exe').FullName -ArgumentList '/S'"
+            APP="$LOCALAPPDATA/DBCode"
+            FILES="$APP/out"
+          elif [ "$RUNNER_OS" = macOS ]; then
+            APP=DBCode.app/Contents/MacOS
+            FILES=DBCode.app/Contents/Resources/out
+          else
+            APPIMAGE=$(ls DBCode-*.AppImage)
+            chmod +x "$APPIMAGE"
+            "./$APPIMAGE" --appimage-extract >/dev/null
+            APP=squashfs-root/usr/bin
+            FILES=squashfs-root/usr/lib/DBCode/out
+          fi
+          ls "$APP"
+          "$APP/dbcode-engine" --version
+          test -f "$FILES/cli/dbcode"
+          rm -rf squashfs-root
+
+      # A tar, so the bundle's file modes and links survive the artifact.
+      - name: Stage the unsigned app
+        if: runner.os == 'macOS'
+        run: tar -cf app/desktop/package/DBCode.app.tar -C app/desktop/package DBCode.app
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: ${{ matrix.artifact }}
+          path: |
+            app/desktop/package/DBCode.app.tar
+            app/desktop/package/DBCode-*-setup.exe
+            app/desktop/package/DBCode-*.AppImage
+          if-no-files-found: error
+          retention-days: 1
+
+  # Signs the Mac app with the Developer ID certificate, has Apple notarize it and its
+  # disk image, and makes the archive that installed apps update from.
+  sign:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    environment: app-sign
+    permissions:
+      contents: read
+    needs: [build, package]
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+    # The package's files are unpacked in a folder of their own, so nothing in them can
+    # replace the signing script, which is checked out beside it.
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      # Only the signing script and the entitlements it applies, at the same commit.
+      - name: Checkout the signing script
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: dbcodeio/vscode-private
+          ref: ${{ env.SHA }}
+          ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          persist-credentials: false
+          sparse-checkout: app/desktop/signing
+          path: source
+
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: app-unsigned
+          path: app
+
+      - run: tar -xf DBCode.app.tar
+
+      - name: Import the signing certificate
+        env:
+          CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+        run: |
+          KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
+          KEYCHAIN_PASSWORD=$(openssl rand -hex 24)
+          echo "$CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/certificate.p12"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security import "$RUNNER_TEMP/certificate.p12" -P "$CERTIFICATE_PASSWORD" -T /usr/bin/codesign -t cert -f pkcs12 -k "$KEYCHAIN"
+          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security list-keychains -d user -s "$KEYCHAIN"
+          rm "$RUNNER_TEMP/certificate.p12"
+
+      # "Developer ID Application" matches the one such certificate in the keychain,
+      # so no name is written here.
+      - name: Sign the app
+        run: bash "$GITHUB_WORKSPACE/source/app/desktop/signing/sign.sh" DBCode.app "Developer ID Application"
+
+      - name: Notarize the app, then make and notarize the disk image
+        env:
+          NOTARY_KEY: ${{ secrets.APPLE_NOTARY_KEY }}
+          NOTARY_KEY_ID: ${{ secrets.APPLE_NOTARY_KEY_ID }}
+          NOTARY_ISSUER: ${{ secrets.APPLE_NOTARY_ISSUER }}
+        run: |
+          set -euo pipefail
+          echo "$NOTARY_KEY" > "$RUNNER_TEMP/notary.p8"
+          # Sends a file to Apple and waits for the answer. A refusal prints Apple's log.
+          notarize() {
+            local answer
+            answer=$(xcrun notarytool submit "$1" --key "$RUNNER_TEMP/notary.p8" --key-id "$NOTARY_KEY_ID" \
+              --issuer "$NOTARY_ISSUER" --wait --output-format json)
+            echo "$answer"
+            if [ "$(jq -r .status <<<"$answer")" != "Accepted" ]; then
+              xcrun notarytool log "$(jq -r .id <<<"$answer")" --key "$RUNNER_TEMP/notary.p8" \
+                --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER"
+              exit 1
+            fi
+          }
+
+          ditto -c -k --keepParent DBCode.app DBCode.zip
+          notarize DBCode.zip
+          xcrun stapler staple DBCode.app
+
+          DMG="DBCode-${VERSION}-arm64.dmg"
+          mkdir image
+          ditto DBCode.app image/DBCode.app
+          ln -s /Applications image/Applications
+          hdiutil create -volname DBCode -srcfolder image -format UDZO "$DMG"
+          codesign --sign "Developer ID Application" --timestamp "$DMG"
+          notarize "$DMG"
+          xcrun stapler staple "$DMG"
+          rm "$RUNNER_TEMP/notary.p8"
+
+      - name: Check what macOS will make of it
+        run: |
+          set -euo pipefail
+          codesign --verify --strict --deep DBCode.app
+          spctl --assess --type execute DBCode.app
+          xcrun stapler validate DBCode.app
+          xcrun stapler validate "DBCode-${VERSION}-arm64.dmg"
+
+      - name: Make the update archive
+        run: COPYFILE_DISABLE=1 tar -czf "DBCode-${VERSION}-arm64.app.tar.gz" DBCode.app
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: release-mac
+          path: |
+            app/DBCode-*.dmg
+            app/DBCode-*.app.tar.gz
           if-no-files-found: error
           retention-days: 1
 
@@ -245,7 +510,38 @@ jobs:
             exit 1
           }
 
-  # After both AV gates, never before: Sigstore entries are permanent and public, so we
+  # Antivirus gate - the same ClamAV scan on the desktop app: the files inside the
+  # signed Mac app and the AppImage, and the Windows installer, which ClamAV unpacks
+  # itself. One signature is ignored, by name: PUA.Win.Packer.Pseudosigner-96 matches
+  # the stock node.exe from nodejs.org, which the app's engine is built from.
+  scan-app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: {}
+    needs: [sign, package]
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          pattern: release-*
+          merge-multiple: true
+      - name: ClamAV scan
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y clamav >/dev/null
+          sudo systemctl stop clamav-freshclam || true
+          sudo freshclam
+          echo 'PUA.Win.Packer.Pseudosigner-96' | sudo tee /var/lib/clamav/local.ign2 >/dev/null
+          mkdir extracted && tar -xzf DBCode-*.app.tar.gz -C extracted
+          cp DBCode-*-setup.exe extracted/
+          APPIMAGE=$(ls DBCode-*.AppImage)
+          chmod +x "$APPIMAGE"
+          (cd extracted && "../$APPIMAGE" --appimage-extract >/dev/null)
+          clamscan -r --detect-pua=yes --heuristic-alerts=yes \
+            --alert-broken=yes --alert-encrypted=yes --alert-macros=yes \
+            --scan-pe=yes --scan-html=yes --scan-archive=yes --bytecode=yes \
+            --max-filesize=400M --max-scansize=2000M --max-files=200000 \
+            extracted
+
+  # After every AV gate, never before: Sigstore entries are permanent and public, so we
   # sign only what cleared every gate. Artifact round-trip preserves bytes, so the digest
   # signed here is the one the scans checked.
   attest:
@@ -254,7 +550,7 @@ jobs:
     permissions:
       id-token: write
       attestations: write
-    needs: [build, scan-clamav, scan-defender]
+    needs: [build, scan-clamav, scan-defender, scan-app]
     steps:
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
@@ -262,6 +558,10 @@ jobs:
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
           name: cli
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          pattern: release-*
+          merge-multiple: true
       - name: Attest
         # No predicate inputs: actions/attest defaults to generating SLSA build
         # provenance, same as the attest-build-provenance wrapper it replaces.
@@ -270,16 +570,106 @@ jobs:
           subject-path: |
             *.vsix
             dbcode-cli-*.tgz
+            DBCode-*.dmg
+            DBCode-*.app.tar.gz
+            DBCode-*-setup.exe
+            DBCode-*.AppImage
+
+  # Signs the file installed apps download on each system, with the update key, and
+  # writes latest.json: what an installed app reads to learn of a new version. `url` and
+  # `signature` are what the updater reads. `url` is the website's address, which counts
+  # the download and passes on to `archive`; a new download from the website is passed
+  # on to `installer`. On macOS those are the archive of the app and its disk image; on
+  # Windows and Linux one file is both, the installer and the AppImage. So latest.json
+  # holds the address of each file, and the files can move later without a new app.
+  sign-update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: app-publish
+    permissions: {}
+    needs: [build, attest]
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+      FILES: https://github.com/${{ github.repository }}/releases/download/v${{ needs.build.outputs.version }}
+    steps:
+      # Sparse checkout of the pinned tooling only. See the note in
+      # publish-marketplace for why the repository root is not used.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/release-tools
+          persist-credentials: false
+      - uses: pnpm/setup@703c52620218391530e48b9e8870d5c0082e1b9b # v2.1.0
+        with:
+          working-directory: .github/release-tools
+          install: 'false'
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '22.12'
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          pattern: release-*
+          merge-multiple: true
+          path: app
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: app-notes
+          path: app
+      - run: pnpm install --frozen-lockfile
+        working-directory: .github/release-tools
+
+      # Writes the signature beside each file, as <file>.sig. The key and its password
+      # are read from the environment, never from the command line.
+      - name: Sign the updates
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.APP_UPDATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.APP_UPDATE_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for file in "DBCode-${VERSION}-arm64.app.tar.gz" "DBCode-${VERSION}-x64-setup.exe" "DBCode-${VERSION}-x86_64.AppImage"; do
+            ./.github/release-tools/node_modules/.bin/tauri signer sign --app-version "$VERSION" "app/$file"
+          done
+
+      # One entry a system, named as the updater names it: what it downloads, the
+      # signature of that file, and what a new download from the website gets.
+      - name: Write latest.json
+        run: |
+          set -euo pipefail
+          entry() {
+            jq -n \
+              --rawfile signature "app/$2.sig" \
+              --arg url "https://dbcode.io/download/$1/$VERSION" \
+              --arg archive "$FILES/$2" \
+              --arg installer "$FILES/$3" \
+              '{signature: ($signature | rtrimstr("\n")), url: $url, archive: $archive, installer: $installer}'
+          }
+          jq -n \
+            --arg version "$VERSION" \
+            --rawfile notes app/notes.md \
+            --argjson mac "$(entry darwin-aarch64 "DBCode-${VERSION}-arm64.app.tar.gz" "DBCode-${VERSION}-arm64.dmg")" \
+            --argjson windows "$(entry windows-x86_64 "DBCode-${VERSION}-x64-setup.exe" "DBCode-${VERSION}-x64-setup.exe")" \
+            --argjson linux "$(entry linux-x86_64 "DBCode-${VERSION}-x86_64.AppImage" "DBCode-${VERSION}-x86_64.AppImage")" \
+            '{version: $version, notes: $notes, pub_date: (now | todate), platforms: {"darwin-aarch64": $mac, "windows-x86_64": $windows, "linux-x86_64": $linux}}' \
+            > latest.json
+          cat latest.json
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: app-feed
+          path: latest.json
+          if-no-files-found: error
+          retention-days: 1
 
   # Syncs release content into this repo's main. Pushes over SSH with the deploy key:
   # GITHUB_TOKEN cannot push to main under the branch ruleset, the key is its only
-  # bypass actor.
+  # bypass actor. The first job that publishes: it and every job after it are left out
+  # of a rehearsal, and it waits for the app's update feed, the last thing that can
+  # fail before anything is public.
   sync-content:
+    if: github.event_name == 'repository_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
-    needs: [attest]
+    needs: [attest, sign-update]
     outputs:
       sha: ${{ steps.push.outputs.sha }}
     steps:
@@ -318,16 +708,29 @@ jobs:
           git push origin HEAD:main
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-  # Creates the GitHub release with the vsix and SBOM. GITHUB_TOKEN is enough: creating
-  # a release is not a branch push. Runs after sync-content so the CHANGELOG link works,
-  # and targets the commit it pushed.
+  # Creates the GitHub release with the vsix, the SBOM and the desktop app: the Mac disk
+  # image and update archive, the Windows installer, the AppImage and latest.json, which
+  # the website's workflow, started below, copies into the website, where installed apps
+  # read it. GITHUB_TOKEN is enough: creating a release is not a branch push. Runs after
+  # sync-content so the CHANGELOG link works, and targets the commit it pushed.
   create-release:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       contents: write
-    needs: [attest, sync-content]
+    needs: [attest, sync-content, sign-update]
     steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          pattern: release-*
+          merge-multiple: true
+          path: app
+
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: app-feed
+          path: app
+
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
           name: extension
@@ -346,6 +749,11 @@ jobs:
         run: |
           VERSION=$(jq -r .version sync-payload/package.json)
           VSIX=$(find extension -iname '*.vsix' | head -1)
+          # A published release takes no more files, so the app's go up with the vsix,
+          # in the one call.
+          FILES=("$VSIX" sync-payload/sbom.cdx.json
+            "app/DBCode-${VERSION}-arm64.dmg" "app/DBCode-${VERSION}-arm64.app.tar.gz"
+            "app/DBCode-${VERSION}-x64-setup.exe" "app/DBCode-${VERSION}-x86_64.AppImage" app/latest.json)
           # gh release create makes the release before uploading assets, so a failed
           # upload leaves one with no vsix. Check for the asset, not the release.
           if gh release view "v${VERSION}" --repo "$REPO" --json assets \
@@ -355,13 +763,13 @@ jobs:
           fi
           if gh release view "v${VERSION}" --repo "$REPO" &>/dev/null; then
             echo "Release v${VERSION} exists but is missing the vsix asset, repairing"
-            gh release upload "v${VERSION}" "$VSIX" sync-payload/sbom.cdx.json \
+            gh release upload "v${VERSION}" "${FILES[@]}" \
               --repo "$REPO" --clobber
             exit 0
           fi
           # SBOM rides along so every released version has an immutable one that
           # procurement can fetch without asking us.
-          gh release create "v${VERSION}" "$VSIX" sync-payload/sbom.cdx.json \
+          gh release create "v${VERSION}" "${FILES[@]}" \
             --repo "$REPO" \
             --title "v${VERSION}" \
             --notes "See [CHANGELOG](https://github.com/dbcodeio/public/blob/main/CHANGELOG.md) for details." \
