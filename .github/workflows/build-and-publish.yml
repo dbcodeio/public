@@ -279,8 +279,8 @@ jobs:
         run: pnpm run app:package --skip-build
 
       # The package is installed (Windows) or unpacked (Linux) as a person's computer
-      # would, and its engine run from where it lands: it starts, and its files are
-      # where it looks for them.
+      # would, and its engine run from where it lands: it starts, its files are where
+      # it looks for them, and it runs a command in a terminal.
       - name: Check the package
         run: |
           set -euo pipefail
@@ -299,9 +299,12 @@ jobs:
             APP=squashfs-root/usr/bin
             FILES=squashfs-root/usr/lib/DBCode/out
           fi
+          ENGINE="$PWD/$APP/dbcode-engine"
+          if [ "$RUNNER_OS" = Windows ]; then ENGINE="$APP/dbcode-engine.exe"; fi
           ls "$APP"
-          "$APP/dbcode-engine" --version
+          "$ENGINE" --version
           test -f "$FILES/cli/dbcode"
+          pnpm exec tsx "$GITHUB_WORKSPACE/scripts/app-terminal-check.ts" "$ENGINE"
           rm -rf squashfs-root
 
       # A tar, so the bundle's file modes and links survive the artifact.
