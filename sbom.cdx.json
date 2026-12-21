@@ -1,16 +1,16 @@
 {
 	"bomFormat": "CycloneDX",
 	"specVersion": "1.6",
-	"serialNumber": "urn:uuid:702d6228-0927-b517-2ddb-c52b7a390dad",
+	"serialNumber": "urn:uuid:03f03758-1c07-ecea-c4d6-d63e1ee8a2cb",
 	"version": 1,
 	"metadata": {
 		"component": {
 			"type": "application",
 			"name": "dbcode",
-			"version": "1.40.3",
+			"version": "1.41.0",
 			"publisher": "dbcode",
 			"description": "SQL & database client for Postgres, MySQL, SQL Server, SQLite, MongoDB, Oracle and 100+ more, in VS Code, Cursor and Windsurf. Query and edit data, ER diagrams, SQL notebooks. Built-in MCP and Copilot tools give your AI agent the same connections, with the permissions you set.",
-			"purl": "pkg:generic/dbcode@1.40.3",
+			"purl": "pkg:generic/dbcode@1.41.0",
 			"externalReferences": [
 				{
 					"type": "website",
@@ -8655,9 +8655,48 @@
 		},
 		{
 			"type": "library",
+			"name": "@xterm/addon-fit",
+			"version": "0.11.0",
+			"purl": "pkg:npm/%40xterm%2Faddon-fit@0.11.0",
+			"licenses": [
+				{
+					"license": {
+						"id": "MIT"
+					}
+				}
+			],
+			"publisher": "The xterm.js authors",
+			"externalReferences": [
+				{
+					"type": "website",
+					"url": "https://github.com/xtermjs/xterm.js/tree/master/addons/addon-fit"
+				}
+			]
+		},
+		{
+			"type": "library",
 			"name": "@xterm/xterm",
 			"version": "5.5.0",
 			"purl": "pkg:npm/%40xterm%2Fxterm@5.5.0",
+			"licenses": [
+				{
+					"license": {
+						"id": "MIT"
+					}
+				}
+			],
+			"externalReferences": [
+				{
+					"type": "website",
+					"url": "https://github.com/xtermjs/xterm.js"
+				}
+			]
+		},
+		{
+			"type": "library",
+			"name": "@xterm/xterm",
+			"version": "6.0.0",
+			"purl": "pkg:npm/%40xterm%2Fxterm@6.0.0",
 			"licenses": [
 				{
 					"license": {
@@ -9125,26 +9164,6 @@
 				{
 					"type": "website",
 					"url": "https://github.com/amqp-node/amqplib"
-				}
-			]
-		},
-		{
-			"type": "library",
-			"name": "another-json-xml",
-			"version": "2.0.7",
-			"purl": "pkg:npm/another-json-xml@2.0.7",
-			"licenses": [
-				{
-					"license": {
-						"id": "ISC"
-					}
-				}
-			],
-			"publisher": "Nikolai Shilin",
-			"externalReferences": [
-				{
-					"type": "website",
-					"url": "https://github.com/nikolai-shilin/another-json-xml"
 				}
 			]
 		},
@@ -17030,6 +17049,26 @@
 		},
 		{
 			"type": "library",
+			"name": "jsonc-parser",
+			"version": "3.3.1",
+			"purl": "pkg:npm/jsonc-parser@3.3.1",
+			"licenses": [
+				{
+					"license": {
+						"id": "MIT"
+					}
+				}
+			],
+			"publisher": "Microsoft Corporation",
+			"externalReferences": [
+				{
+					"type": "website",
+					"url": "https://github.com/microsoft/node-jsonc-parser"
+				}
+			]
+		},
+		{
+			"type": "library",
 			"name": "jsonfile",
 			"version": "6.2.1",
 			"purl": "pkg:npm/jsonfile@6.2.1",
@@ -20273,6 +20312,26 @@
 				{
 					"type": "website",
 					"url": "https://github.com/maurice-v/node-netezza"
+				}
+			]
+		},
+		{
+			"type": "library",
+			"name": "node-pty",
+			"version": "1.1.0",
+			"purl": "pkg:npm/node-pty@1.1.0",
+			"licenses": [
+				{
+					"license": {
+						"id": "MIT"
+					}
+				}
+			],
+			"publisher": "Microsoft Corporation",
+			"externalReferences": [
+				{
+					"type": "website",
+					"url": "https://github.com/microsoft/node-pty"
 				}
 			]
 		},
@@ -23555,8 +23614,8 @@
 		{
 			"type": "library",
 			"name": "semver",
-			"version": "6.3.1",
-			"purl": "pkg:npm/semver@6.3.1",
+			"version": "6.3.2",
+			"purl": "pkg:npm/semver@6.3.2",
 			"licenses": [
 				{
 					"license": {
@@ -23575,8 +23634,8 @@
 		{
 			"type": "library",
 			"name": "semver",
-			"version": "7.7.4",
-			"purl": "pkg:npm/semver@7.7.4",
+			"version": "7.8.6",
+			"purl": "pkg:npm/semver@7.8.6",
 			"licenses": [
 				{
 					"license": {
@@ -26586,6 +26645,26 @@
 				{
 					"type": "website",
 					"url": "https://github.com/microsoft/vscode-textmate"
+				}
+			]
+		},
+		{
+			"type": "library",
+			"name": "vscode-uri",
+			"version": "3.2.0",
+			"purl": "pkg:npm/vscode-uri@3.2.0",
+			"licenses": [
+				{
+					"license": {
+						"id": "MIT"
+					}
+				}
+			],
+			"publisher": "Microsoft",
+			"externalReferences": [
+				{
+					"type": "website",
+					"url": "https://github.com/microsoft/vscode-uri"
 				}
 			]
 		},

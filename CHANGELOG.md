@@ -1,5 +1,54 @@
 # CHANGELOG
 
+## 1.41.0 - 2026-12-21
+
+### Changed
+
+- Editor: Turning Auto-Commit on with a transaction open now asks before committing it.
+- Table Designer: BigQuery tables open in the Table Designer.
+- CLI: Every database type is supported.
+- [VS Code] CLI: Install CLI makes `dbcode` available in the editor's terminals and flow Command steps.
+- Drivers: Every downloaded driver is checked before it is installed.
+- [Standalone] App (preview): DBCode as its own app for macOS, Windows and Linux, with connections, the SQL editor and table data.
+- [VS Code] Flows: A step can open the tables it writes when it finishes.
+- [VS Code] Flows: A new step starts on the connection and database it most likely needs.
+- Flows: Resizable panels, Delete key, double-click to open tables, and default step names.
+- [VS Code] Connections: Reads shared connections from `.dbcode/connections.json` in the project.
+- Query Builder: Select all, Deselect all and Show all at the top of canvas tables.
+- Explorer: Added Script > DROP + CREATE. #1300
+- Connections: More API keys can be saved in Secret Storage.
+- Tunnels: SSH tunnels check the server's host key.
+- [VS Code] History: Table filters are saved to query history.
+
+### Fixed
+
+- Editor: Turning Auto-Commit on no longer asks when nothing ran in the transaction.
+- Results: Cancel now stops a query that is still connecting.
+- Editor: Cancelling the commit or discard prompt when changing connection or database keeps the uncommitted changes.
+- CLI: Asks before opening a folder's connections that can run code.
+- ClickHouse: Fixed table rename for users without system table access.
+- Editor: Commit and Rollback are offered for any open transaction.
+- Connections: Fixed an error when opening a connection to edit, and the focus not landing on its name.
+- Explorer: Scripted CREATE statements end with a semicolon. #1300
+- Connections: Fixed opening DuckDB and H2 connection strings.
+- [VS Code] Flows: Fixed adding a SQL or Query step after a Command step.
+- [VS Code] Flows: Fixed the CLI not reaching a remote window from a Command step.
+- Flows: Cancelling the Reset session prompt keeps the session and its uncommitted changes.
+- Flows: Fixed opening an Output table named with `{timestamp}` after a run.
+- Flows: Fixed Escape not closing panels.
+- Grid: Show an error when saving a filter or column format fails.
+- Grid: Pressing Save twice no longer saves the same edits twice.
+- Grid: Save turns off again once every edit is undone.
+- Editor: Hover shows comments and names from the database as plain text.
+- Editor: No longer shows a "server will not be restarted" error when the SQL language server restarts.
+- MySQL: Fixed scripted tables creating their indexes twice. #1300
+- Connections: Fixed new authentication profiles and tunnels not being selected in the connection form.
+- Authentication: Loopback fix for OAuth2 browser sign-in.
+- Editor: PostgreSQL says when a commit was rolled back by the server after a failed statement.
+- [VS Code] Editor: Run marks stay when the file is saved.
+- Results: Tab in the WHERE box moves to the grid.
+- Export: XML files are valid whatever the data and column names contain, including several tables in one file.
+
 ## 1.40.3 - 2026-12-15
 
 ### Changed

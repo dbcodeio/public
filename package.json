@@ -4,7 +4,7 @@
     "pricing": "Free",
     "description": "SQL & database client for Postgres, MySQL, SQL Server, SQLite, MongoDB, Oracle and 100+ more, in VS Code, Cursor and Windsurf. Query and edit data, ER diagrams, SQL notebooks. Built-in MCP and Copilot tools give your AI agent the same connections, with the permissions you set.",
     "publisher": "dbcode",
-    "version": "1.40.3",
+    "version": "1.41.0",
     "icon": "out/resources/logos/logo.png",
     "galleryBanner": {
         "color": "#e4ddff",
@@ -1993,6 +1993,11 @@
                 "category": "DBCode"
             },
             {
+                "command": "dbcode.script.dropCreate",
+                "title": "DROP + CREATE",
+                "category": "DBCode"
+            },
+            {
                 "command": "dbcode.table.search",
                 "title": "%Search...%",
                 "category": "DBCode",
@@ -2994,6 +2999,10 @@
                 },
                 {
                     "command": "dbcode.script.ddl",
+                    "when": "false"
+                },
+                {
+                    "command": "dbcode.script.dropCreate",
                     "when": "false"
                 },
                 {
@@ -4185,6 +4194,11 @@
                 {
                     "when": "viewItem =~ /~scriptDDL~/",
                     "command": "dbcode.script.ddl",
+                    "group": "open@10"
+                },
+                {
+                    "when": "viewItem =~ /^(?!synonym-).*~scriptDDL~/ && viewItem =~ /~drop~/",
+                    "command": "dbcode.script.dropCreate",
                     "group": "open@10"
                 },
                 {
@@ -8605,6 +8619,8 @@
         "test:langserver": "NODE_OPTIONS='--max-old-space-size=8192' vitest run --project langserver",
         "test:integration": "NODE_OPTIONS='--max-old-space-size=8192' vitest run --project integration --project tunnels",
         "test:e2e": "vitest run --config vitest.e2e.config.ts",
+        "test:e2e:app": "vitest run --config vitest.e2e-app.config.ts",
+        "app:package": "tsx ./scripts/app-package.ts",
         "test:integration:mssql:kerberos": "tsx scripts/test-mssql-kerberos.ts",
         "test:integration:postgres:kerberos": "tsx scripts/test-postgres-kerberos.ts",
         "test:integration:mariadb:kerberos": "tsx scripts/test-mariadb-kerberos.ts",
@@ -8638,6 +8654,7 @@
         "@biomejs/biome": "^2.1.2",
         "@sap/hana-client": "2.29.23",
         "@socketsecurity/cli": "^1.0.0",
+        "@tauri-apps/cli": "2.13.0",
         "@types/amqplib": "^0.10.8",
         "@types/big.js": "^6.2.2",
         "@types/glob": "^8.1.0",
@@ -8679,12 +8696,15 @@
         "java-bridge": "2.8.0",
         "json5": "^2.2.3",
         "license-checker": "^25.0.1",
+        "material-icon-theme": "5.41.0",
         "mocha": "^11.1.0",
+        "node-gyp": "11.5.0",
         "oci-common": "^2.103.0",
         "oci-objectstorage": "^2.103.0",
         "oci-secrets": "^2.103.0",
         "openai": "^4.86.1",
         "playwright-core": "1.61.0",
+        "postject": "1.0.0-alpha.6",
         "smol-toml": "1.7.0",
         "source-map": "^0.7.4",
         "svgtofont": "^6.3.1",
@@ -8746,12 +8766,13 @@
         "@vscode/debugadapter": "^1.68.0",
         "@vscode/debugprotocol": "^1.68.0",
         "@vscode/l10n": "^0.0.18",
+        "@xterm/addon-fit": "0.11.0",
+        "@xterm/xterm": "6.0.0",
         "@xyflow/react": "^12.7.0",
         "@zilliz/milvus2-sdk-node": "3.0.6",
         "ag-charts-enterprise": "^12.2.0",
         "ag-grid-enterprise": "^34.3.1",
         "amqplib": "^0.10.9",
-        "another-json-xml": "^2.0.7",
         "antlr4-c3": "^3.4.4",
         "antlr4ng": "^3.0.16",
         "base64-js": "^1.5.1",
@@ -8784,6 +8805,7 @@
         "jose": "^6.1.3",
         "jsforce": "^3.10.4",
         "json-diff": "^1.0.6",
+        "jsonc-parser": "^3.3.1",
         "jspdf": "^4.2.1",
         "jwt-decode": "^4.0.0",
         "kafkajs": "^2.2.4",
@@ -8803,6 +8825,7 @@
         "neo4j-driver": "^6.0.1",
         "node-firebird": "^2.3.0",
         "node-netezza": "^1.3.0",
+        "node-pty": "1.1.0",
         "npm": "^11.2.0",
         "oracledb": "^6.8.0",
         "p-queue": "^8.1.0",
@@ -8836,6 +8859,7 @@
         "vscode-messenger-webview": "^0.4.5",
         "vscode-oniguruma": "^2.0.1",
         "vscode-textmate": "^9.3.2",
+        "vscode-uri": "^3.2.0",
         "weaviate-client": "^3.13.1",
         "ws": "8.23.0",
         "yaml": "^2.7.0",
