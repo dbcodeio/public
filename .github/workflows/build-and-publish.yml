@@ -7,7 +7,7 @@ name: Build and publish
 # builds the commit it is handed.
 #
 # The desktop app is packaged for macOS (Apple Silicon), signed and notarized, for
-# Windows (x64, an installer) and for Linux (x64, an AppImage), from the same build
+# Windows (x64, an installer) and for Linux (x64 and ARM, an AppImage each), from the same build
 # the extension is packaged from. The Windows installer carries no code signature
 # yet. A job that runs the source's dependency tree holds no signing or publishing
 # credential: signing happens in a fresh job that runs Apple's tools and one script
@@ -211,7 +211,7 @@ jobs:
           retention-days: 1
 
   # The desktop app's package for each system, made on that system from the code built
-  # above: DBCode.app, the Windows installer and the Linux AppImage. Nothing of the
+  # above: DBCode.app, the Windows installer and the Linux AppImages. Nothing of the
   # source's install scripts runs here, and no credential is held.
   package:
     name: package (${{ matrix.name }})
@@ -235,6 +235,9 @@ jobs:
           - name: linux
             os: ubuntu-22.04
             artifact: release-linux
+          - name: linux-arm
+            os: ubuntu-22.04-arm
+            artifact: release-linux-arm
     env:
       HUSKY: '0'
     defaults:
@@ -274,7 +277,8 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev libxdo-dev
 
       # Makes app/desktop/package/DBCode.app (signed ad hoc: the sign job signs it
-      # again), DBCode-<version>-x64-setup.exe or DBCode-<version>-x86_64.AppImage.
+      # again), DBCode-<version>-x64-setup.exe, DBCode-<version>-x86_64.AppImage or
+      # DBCode-<version>-aarch64.AppImage.
       - name: Package
         run: pnpm run app:package --skip-build
 
@@ -514,9 +518,11 @@ jobs:
           }
 
   # Antivirus gate - the same ClamAV scan on the desktop app: the files inside the
-  # signed Mac app and the AppImage, and the Windows installer, which ClamAV unpacks
+  # signed Mac app and the AppImages, and the Windows installer, which ClamAV unpacks
   # itself. One signature is ignored, by name: PUA.Win.Packer.Pseudosigner-96 matches
-  # the stock node.exe from nodejs.org, which the app's engine is built from.
+  # the stock node.exe from nodejs.org, which the app's engine is built from. An
+  # AppImage is a small program with its files after it: they are unpacked from where
+  # that program ends, so the ARM one needs no ARM machine.
   scan-app:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -529,15 +535,20 @@ jobs:
           merge-multiple: true
       - name: ClamAV scan
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y clamav >/dev/null
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y clamav squashfs-tools >/dev/null
           sudo systemctl stop clamav-freshclam || true
           sudo freshclam
           echo 'PUA.Win.Packer.Pseudosigner-96' | sudo tee /var/lib/clamav/local.ign2 >/dev/null
           mkdir extracted && tar -xzf DBCode-*.app.tar.gz -C extracted
           cp DBCode-*-setup.exe extracted/
-          APPIMAGE=$(ls DBCode-*.AppImage)
-          chmod +x "$APPIMAGE"
-          (cd extracted && "../$APPIMAGE" --appimage-extract >/dev/null)
+          # Where a program file ends: its section headers are the last thing in it.
+          program_end() {
+            readelf -h "$1" | awk '/Start of section headers/ { start = $5 } /Size of section headers/ { size = $5 } /Number of section headers/ { count = $5 } END { print start + size * count }'
+          }
+          for APPIMAGE in DBCode-*.AppImage; do
+            unsquashfs -q -n -d "extracted/$APPIMAGE" -o "$(program_end "$APPIMAGE")" "$APPIMAGE"
+          done
           clamscan -r --detect-pua=yes --heuristic-alerts=yes \
             --alert-broken=yes --alert-encrypted=yes --alert-macros=yes \
             --scan-pe=yes --scan-html=yes --scan-archive=yes --bytecode=yes \
@@ -583,7 +594,7 @@ jobs:
   # `signature` are what the updater reads. `url` is the website's address, which counts
   # the download and passes on to `archive`; a new download from the website is passed
   # on to `installer`. On macOS those are the archive of the app and its disk image; on
-  # Windows and Linux one file is both, the installer and the AppImage. So latest.json
+  # Windows and Linux one file is both, the installer and each AppImage. So latest.json
   # holds the address of each file, and the files can move later without a new app.
   sign-update:
     runs-on: ubuntu-latest
@@ -628,7 +639,7 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.APP_UPDATE_KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          for file in "DBCode-${VERSION}-arm64.app.tar.gz" "DBCode-${VERSION}-x64-setup.exe" "DBCode-${VERSION}-x86_64.AppImage"; do
+          for file in "DBCode-${VERSION}-arm64.app.tar.gz" "DBCode-${VERSION}-x64-setup.exe" "DBCode-${VERSION}-x86_64.AppImage" "DBCode-${VERSION}-aarch64.AppImage"; do
             ./.github/release-tools/node_modules/.bin/tauri signer sign --app-version "$VERSION" "app/$file"
           done
 
@@ -651,7 +662,8 @@ jobs:
             --argjson mac "$(entry darwin-aarch64 "DBCode-${VERSION}-arm64.app.tar.gz" "DBCode-${VERSION}-arm64.dmg")" \
             --argjson windows "$(entry windows-x86_64 "DBCode-${VERSION}-x64-setup.exe" "DBCode-${VERSION}-x64-setup.exe")" \
             --argjson linux "$(entry linux-x86_64 "DBCode-${VERSION}-x86_64.AppImage" "DBCode-${VERSION}-x86_64.AppImage")" \
-            '{version: $version, notes: $notes, pub_date: (now | todate), platforms: {"darwin-aarch64": $mac, "windows-x86_64": $windows, "linux-x86_64": $linux}}' \
+            --argjson linuxArm "$(entry linux-aarch64 "DBCode-${VERSION}-aarch64.AppImage" "DBCode-${VERSION}-aarch64.AppImage")" \
+            '{version: $version, notes: $notes, pub_date: (now | todate), platforms: {"darwin-aarch64": $mac, "windows-x86_64": $windows, "linux-x86_64": $linux, "linux-aarch64": $linuxArm}}' \
             > latest.json
           cat latest.json
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -712,7 +724,7 @@ jobs:
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   # Creates the GitHub release with the vsix, the SBOM and the desktop app: the Mac disk
-  # image and update archive, the Windows installer, the AppImage and latest.json, which
+  # image and update archive, the Windows installer, the AppImages and latest.json, which
   # the website's workflow, started below, copies into the website, where installed apps
   # read it. GITHUB_TOKEN is enough: creating a release is not a branch push. Runs after
   # sync-content so the CHANGELOG link works, and targets the commit it pushed.
@@ -756,7 +768,8 @@ jobs:
           # in the one call.
           FILES=("$VSIX" sync-payload/sbom.cdx.json
             "app/DBCode-${VERSION}-arm64.dmg" "app/DBCode-${VERSION}-arm64.app.tar.gz"
-            "app/DBCode-${VERSION}-x64-setup.exe" "app/DBCode-${VERSION}-x86_64.AppImage" app/latest.json)
+            "app/DBCode-${VERSION}-x64-setup.exe" "app/DBCode-${VERSION}-x86_64.AppImage"
+            "app/DBCode-${VERSION}-aarch64.AppImage" app/latest.json)
           # gh release create makes the release before uploading assets, so a failed
           # upload leaves one with no vsix. Check for the asset, not the release.
           if gh release view "v${VERSION}" --repo "$REPO" --json assets \
