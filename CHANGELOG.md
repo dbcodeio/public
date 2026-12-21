@@ -13,7 +13,7 @@
 - Explorer: Added Script > DROP + CREATE. #1300
 - Connections: More API keys can be saved in Secret Storage.
 - Tunnels: SSH tunnels check the server's host key.
-- [Standalone] App (preview): DBCode as its own app for macOS, Windows and Linux, with connections, the SQL editor and table data.
+- [Desktop] Preview: DBCode as its own app for macOS, Windows and Linux, with connections, the SQL editor and table data.
 - [VS Code] CLI: Install CLI makes `dbcode` available in the editor's terminals and flow Command steps.
 - [VS Code] Flows: A step can open the tables it writes when it finishes.
 - [VS Code] Flows: A new step starts on the connection and database it most likely needs.
