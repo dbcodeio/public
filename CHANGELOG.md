@@ -1,5 +1,31 @@
 # CHANGELOG
 
+## 1.41.1 - 2026-12-22
+
+### Changed
+
+- Query Builder: Column filter on long tables, Shift+click to pick a run of columns, and tables that move apart when one grows.
+- SQL Server: Procedures and batches with variables now run up to the next GO, as in SSMS.
+- [Desktop] Explore: Opens in its own tab from a table's button or menu in the list, a grid's toolbar, or a Column Profiles strip.
+- [Desktop] Git: A project folder shows its branch, what is uncommitted or waiting to push or pull, and its worktrees, each with its own tab.
+- [Desktop] Files: Browse a project's folders in the list beside its connections.
+- [Desktop] Table tabs: Saved filters, Open in Editor, live streams and binary cell editing now work.
+- [VS Code] Grid: Reloading or closing a grid closes the editors opened from its binary cells; one with unsaved changes stays open but can no longer be saved to the grid.
+- [VS Code] Flows: Optional full table names, and a minimap whenever a step is out of view.
+- [VS Code] Flows: Tables between steps in the rail, and New query on this table from any table's panel.
+
+### Fixed
+
+- Grid: Fetching more rows while Quick Search or a filter hides rows no longer drops the loaded rows, and edits now reach the right row.
+- Explore: Fixed the chevron drawn over the text of the By, Over, Vs and Split by dropdowns.
+- SQL Server: Fixed procedure bodies being cut short when run.
+- [VS Code] Grid: An AI query now shows the grid's loading overlay while it runs, as a refresh does.
+- [VS Code] Grid: Saving a binary cell opened in an editor after its grid closed now says it could not be saved.
+- [VS Code] Grid: Saving a binary cell's editor opened from a detail grid now writes into that detail grid.
+- [VS Code] Grid: A JSON cell opened in an editor or saved as a file no longer gets two dots in its name.
+- [VS Code] Grid: Saving a binary cell's editor now reaches its result after the result tab was pinned.
+- [VS Code] Grid: Saving a binary cell's editor after sorting or filtering the grid now writes to the cell's own row.
+
 ## 1.41.0 - 2026-12-21
 
 ### Changed

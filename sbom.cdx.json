@@ -1,16 +1,16 @@
 {
 	"bomFormat": "CycloneDX",
 	"specVersion": "1.6",
-	"serialNumber": "urn:uuid:03f03758-1c07-ecea-c4d6-d63e1ee8a2cb",
+	"serialNumber": "urn:uuid:807fcba2-ec92-53e3-6b27-6a79bebb303f",
 	"version": 1,
 	"metadata": {
 		"component": {
 			"type": "application",
 			"name": "dbcode",
-			"version": "1.41.0",
+			"version": "1.41.1",
 			"publisher": "dbcode",
 			"description": "SQL & database client for Postgres, MySQL, SQL Server, SQLite, MongoDB, Oracle and 100+ more, in VS Code, Cursor and Windsurf. Query and edit data, ER diagrams, SQL notebooks. Built-in MCP and Copilot tools give your AI agent the same connections, with the permissions you set.",
-			"purl": "pkg:generic/dbcode@1.41.0",
+			"purl": "pkg:generic/dbcode@1.41.1",
 			"externalReferences": [
 				{
 					"type": "website",
@@ -8556,8 +8556,8 @@
 		{
 			"type": "library",
 			"name": "@vscode/codicons",
-			"version": "0.0.36",
-			"purl": "pkg:npm/%40vscode%2Fcodicons@0.0.36",
+			"version": "0.0.45",
+			"purl": "pkg:npm/%40vscode%2Fcodicons@0.0.45",
 			"licenses": [
 				{
 					"license": {
@@ -9720,26 +9720,6 @@
 				{
 					"type": "website",
 					"url": "https://github.com/inspect-js/available-typed-arrays"
-				}
-			]
-		},
-		{
-			"type": "library",
-			"name": "aws-ssl-profiles",
-			"version": "1.1.2",
-			"purl": "pkg:npm/aws-ssl-profiles@1.1.2",
-			"licenses": [
-				{
-					"license": {
-						"id": "MIT"
-					}
-				}
-			],
-			"publisher": "https://github.com/wellwelwel",
-			"externalReferences": [
-				{
-					"type": "website",
-					"url": "https://github.com/mysqljs/aws-ssl-profiles"
 				}
 			]
 		},
@@ -13223,8 +13203,8 @@
 		{
 			"type": "library",
 			"name": "entities",
-			"version": "6.0.1",
-			"purl": "pkg:npm/entities@6.0.1",
+			"version": "9.0.0",
+			"purl": "pkg:npm/entities@9.0.0",
 			"licenses": [
 				{
 					"license": {
@@ -14534,26 +14514,6 @@
 		},
 		{
 			"type": "library",
-			"name": "generate-function",
-			"version": "2.3.1",
-			"purl": "pkg:npm/generate-function@2.3.1",
-			"licenses": [
-				{
-					"license": {
-						"id": "MIT"
-					}
-				}
-			],
-			"publisher": "Mathias Buus",
-			"externalReferences": [
-				{
-					"type": "website",
-					"url": "https://github.com/mafintosh/generate-function"
-				}
-			]
-		},
-		{
-			"type": "library",
 			"name": "generic-pool",
 			"version": "3.9.0",
 			"purl": "pkg:npm/generic-pool@3.9.0",
@@ -15292,8 +15252,8 @@
 		{
 			"type": "library",
 			"name": "hast-util-from-html",
-			"version": "2.0.3",
-			"purl": "pkg:npm/hast-util-from-html@2.0.3",
+			"version": "2.1.0",
+			"purl": "pkg:npm/hast-util-from-html@2.1.0",
 			"licenses": [
 				{
 					"license": {
@@ -16444,26 +16404,6 @@
 				{
 					"type": "website",
 					"url": "https://github.com/then/is-promise"
-				}
-			]
-		},
-		{
-			"type": "library",
-			"name": "is-property",
-			"version": "1.0.2",
-			"purl": "pkg:npm/is-property@1.0.2",
-			"licenses": [
-				{
-					"license": {
-						"id": "MIT"
-					}
-				}
-			],
-			"publisher": "Mikola Lysenko",
-			"externalReferences": [
-				{
-					"type": "website",
-					"url": "https://github.com/mikolalysenko/is-property"
 				}
 			]
 		},
@@ -18051,26 +17991,6 @@
 				{
 					"type": "website",
 					"url": "https://github.com/jfromaniello/lru-memoizer"
-				}
-			]
-		},
-		{
-			"type": "library",
-			"name": "lru.min",
-			"version": "1.1.4",
-			"purl": "pkg:npm/lru.min@1.1.4",
-			"licenses": [
-				{
-					"license": {
-						"id": "MIT"
-					}
-				}
-			],
-			"publisher": "https://github.com/wellwelwel",
-			"externalReferences": [
-				{
-					"type": "website",
-					"url": "https://github.com/wellwelwel/lru.min"
 				}
 			]
 		},
@@ -19724,46 +19644,6 @@
 		},
 		{
 			"type": "library",
-			"name": "mysql2",
-			"version": "3.24.2",
-			"purl": "pkg:npm/mysql2@3.24.2",
-			"licenses": [
-				{
-					"license": {
-						"id": "MIT"
-					}
-				}
-			],
-			"publisher": "Andrey Sidorov <andrey.sidorov@gmail.com>",
-			"externalReferences": [
-				{
-					"type": "website",
-					"url": "https://github.com/sidorares/node-mysql2"
-				}
-			]
-		},
-		{
-			"type": "library",
-			"name": "named-placeholders",
-			"version": "1.1.6",
-			"purl": "pkg:npm/named-placeholders@1.1.6",
-			"licenses": [
-				{
-					"license": {
-						"id": "MIT"
-					}
-				}
-			],
-			"publisher": "Andrey Sidorov <sidorares@yandex.com>",
-			"externalReferences": [
-				{
-					"type": "website",
-					"url": "https://github.com/mysqljs/named-placeholders"
-				}
-			]
-		},
-		{
-			"type": "library",
 			"name": "nan",
 			"version": "2.26.2",
 			"purl": "pkg:npm/nan@2.26.2",
@@ -21069,8 +20949,8 @@
 		{
 			"type": "library",
 			"name": "parse5",
-			"version": "7.3.0",
-			"purl": "pkg:npm/parse5@7.3.0",
+			"version": "8.1.1",
+			"purl": "pkg:npm/parse5@8.1.1",
 			"licenses": [
 				{
 					"license": {
@@ -24287,26 +24167,6 @@
 				{
 					"type": "website",
 					"url": "https://github.com/alexei/sprintf.js"
-				}
-			]
-		},
-		{
-			"type": "library",
-			"name": "sql-escaper",
-			"version": "1.5.1",
-			"purl": "pkg:npm/sql-escaper@1.5.1",
-			"licenses": [
-				{
-					"license": {
-						"id": "MIT"
-					}
-				}
-			],
-			"publisher": "https://github.com/mysqljs",
-			"externalReferences": [
-				{
-					"type": "website",
-					"url": "https://github.com/mysqljs/sql-escaper"
 				}
 			]
 		},
