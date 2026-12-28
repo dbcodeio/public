@@ -4,7 +4,7 @@
     "pricing": "Free",
     "description": "SQL & database client for Postgres, MySQL, SQL Server, SQLite, MongoDB, Oracle and 100+ more, in VS Code, Cursor and Windsurf. Query and edit data, ER diagrams, SQL notebooks. Built-in MCP and Copilot tools give your AI agent the same connections, with the permissions you set.",
     "publisher": "dbcode",
-    "version": "1.41.1",
+    "version": "1.41.2",
     "icon": "out/resources/logos/logo.png",
     "galleryBanner": {
         "color": "#e4ddff",
@@ -1807,16 +1807,19 @@
             {
                 "command": "dbcode.table.compareWith",
                 "title": "%Compare Data...%",
+                "icon": "$(diff)",
                 "category": "DBCode"
             },
             {
                 "command": "dbcode.table.joinWith",
                 "title": "%Join...%",
+                "icon": "$(dbcode-venn)",
                 "category": "DBCode"
             },
             {
                 "command": "dbcode.table.unionWith",
                 "title": "%Union...%",
+                "icon": "$(combine)",
                 "category": "DBCode"
             },
             {
@@ -8615,13 +8618,13 @@
         "dev:server": "tsx ./scripts/dev-server.ts",
         "test": "NODE_OPTIONS='--max-old-space-size=8192' vitest run",
         "test:unit": "NODE_OPTIONS='--max-old-space-size=8192' vitest run --project unit --project unit-utc14",
-        "test:unit:coverage": "NODE_OPTIONS='--max-old-space-size=8192' vitest run --project unit --project langserver --coverage --project unit-utc14",
         "test:langserver": "NODE_OPTIONS='--max-old-space-size=8192' vitest run --project langserver",
         "test:integration": "NODE_OPTIONS='--max-old-space-size=8192' vitest run --project integration --project tunnels",
         "test:e2e": "vitest run --config vitest.e2e.config.ts",
         "test:e2e:app": "vitest run --config vitest.e2e-app.config.ts",
         "app:package": "tsx ./scripts/app-package.ts",
         "app:dev": "tsx ./scripts/app-dev.ts",
+        "app:link": "tsx ./scripts/linkFiles.ts",
         "test:integration:mssql:kerberos": "tsx scripts/test-mssql-kerberos.ts",
         "test:integration:postgres:kerberos": "tsx scripts/test-postgres-kerberos.ts",
         "test:integration:mariadb:kerberos": "tsx scripts/test-mariadb-kerberos.ts",
@@ -8681,7 +8684,6 @@
         "@types/vscode": "^1.95.0",
         "@types/vscode-notebook-renderer": "^1.72.3",
         "@types/ws": "^8.18.1",
-        "@vitest/coverage-v8": "^4.1.8",
         "@vscode/l10n-dev": "^0.0.35",
         "@vscode/vsce": "3.9.2",
         "apache-arrow": "19.0.1",
@@ -8722,6 +8724,7 @@
     },
     "dependencies": {
         "@ag-grid-community/styles": "^32.3.4",
+        "@anthropic-ai/claude-agent-sdk": "0.3.347",
         "@aws-sdk/client-athena": "^3.810.0",
         "@aws-sdk/client-dynamodb": "^3.893.0",
         "@aws-sdk/client-redshift": "^3.939.0",
@@ -8768,6 +8771,8 @@
         "@vscode/debugprotocol": "^1.68.0",
         "@vscode/l10n": "^0.0.18",
         "@xterm/addon-fit": "0.11.0",
+        "@xterm/addon-serialize": "0.14.0",
+        "@xterm/headless": "6.0.0",
         "@xterm/xterm": "6.0.0",
         "@xyflow/react": "^12.7.0",
         "@zilliz/milvus2-sdk-node": "3.0.6",

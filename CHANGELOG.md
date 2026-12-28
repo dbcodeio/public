@@ -1,5 +1,52 @@
 # CHANGELOG
 
+## 1.41.2 - 2026-12-28
+
+### Changed
+
+- Maps: The basemap choice reads "Match theme".
+- [Desktop] MCP: Agents that run `dbcode mcp` connect to the open app, which shows who is connected and asks for approvals.
+- [Desktop] Tables: Compare Data, Join and Union from a table's menu, with another table from any connection.
+- [Desktop] Import: Load rows from a file or another table into a new or existing table, from a table's menu.
+- [Desktop] Search: Find a value in a table, a schema, a database or a whole connection, or search names and definitions, from a row's menu.
+- [Desktop] ERD: Opens in its own tab from the Tables button in the list, or a table's menu.
+- [Desktop] Git: Commit, push and pull, switch branches, and add or remove worktrees.
+- [Desktop] Connections: The list shows a connection's logins, roles and jobs.
+- [Desktop] Maps: See a table or a query's results on a map, from a table's menu, a grid's toolbar or Explore.
+- [Desktop] Monitoring: The Server Monitor opens from a connection's menu, its Monitoring folder or the list's Monitoring line.
+- [Desktop] Editor: Functions, procedures and views open their source to edit and apply.
+- [Desktop] Git: Pull requests, with checks, comments and merging.
+- [Desktop] Query Builder: Opens in its own tab from a table's or database's button in the list, a table's menu, a grid's toolbar, or a query's created table, with results under it.
+- [Desktop] Connections: Rename, Truncate, Drop, Export Data, Open with limit and Copy Name from a row's menu, and Create Database from a connection's.
+- [Desktop] Security: Open a login, user or role to see its attributes, memberships and grants.
+- [Desktop] Table Designer: Create and change tables from a table's Alter and a Tables folder's Create.
+- [VS Code] Compare: Asks for key columns when a table has none, and refreshes after Apply Changes.
+
+### Fixed
+
+- BigQuery: Fixed tables not opening. #1315
+- Explorer: Fixed dropping or renaming a database that is open.
+- DuckDB: Fixed data type mapping and editing for newer and nested types. #1314
+- Explore: Fixed a long value running out of its column card.
+- Explorer: Fixed filters being lost when a connection moves into or out of a group, or is renamed inside one. Filters on grouped connections need re-applying once.
+- Maps: Fixed a failed place-name lookup showing its error as [object Object].
+- MCP: Accepting an approval in Claude Code now runs the statement, with no decision to pick first.
+- SQL Server: Fixed Apply to Database failing for procedures created with CREATE PROC.
+- PostgreSQL, Redshift: Fixed geometry display and editing.
+- Saved Filters: Fixed opening or exporting a saved filter not using column types, so exports compared values as text and ignored Match Case.
+- Explorer: Fixed a Schemas filter that could not be changed or cleared after reconnecting (Oracle, PostgreSQL, Redshift, Db2).
+- Search: Fixed a schema search saying it found nothing when its only matches were in definitions.
+- Search: Fixed the results grid's settings menu not opening.
+- Tunnels: Fixed SSH tunnels not opening with some types of private key. #1316
+- Explorer: Fixed some tables not opening or showing extra folders.
+- SQL Server 2014 and older, SAP ASE (Sybase): Apply to Database now changes procedures, views, functions and triggers in place, keeping their permissions.
+- SQL Server and SAP ASE (Sybase): Fixed renamed procedures, functions, views and triggers opening with their old name.
+- [VS Code] ERD: Fixed a table whose name has a space opening the whole schema's diagram instead of its own.
+- [VS Code] Import: Fixed the cards being cut off in a narrow tab, and a long From or Into name not ending in an ellipsis.
+- [VS Code] Import: Fixed the locked Execute button skipping the Pro offer.
+- [VS Code] Security Inspector: Following a membership now renames the tab.
+- [VS Code] Union and Join: Fixed Export.
+
 ## 1.41.1 - 2026-12-22
 
 ### Changed
